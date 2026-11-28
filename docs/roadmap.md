@@ -13,7 +13,7 @@
 ## Decisiones tomadas (2026-11-28)
 
 - Experiencia laboral: **sí, con detalle** (empresa, rol, fechas y 2-3 logros, solo lo público).
-- Identidad visual: elegir entre **3 propuestas** (selector en `/sistema`).
+- Identidad visual: **C · Eléctrica** con ajustes (ADR 0005).
 - Deploy: **Cloudflare** (ADR 0004, pasos en `docs/deploy.md`).
 - Uso de IA: **transparente** en README y casos de estudio; commits limpios
   (`proyectos/docs/decisiones/0002`).
@@ -23,7 +23,6 @@
 - [ ] **Experiencia**: datos de cada puesto (empresa, rol, fechas, qué hiciste y qué se puede
       contar públicamente).
 - [ ] **Titular y bio**: el texto de inicio y de «Sobre mí» es un borrador. ¿Te representa?
-- [ ] **Identidad**: ¿cuál de las 3 propuestas (A Terminal, B Editorial, C Eléctrica)?
 - [ ] **Foto o avatar**: ¿sí o no?
 - [ ] **Contacto**: ¿solo LinkedIn y GitHub, o también email?
 
@@ -37,7 +36,7 @@
 
 ## v0.3 · identidad y profundidad
 
-- [ ] Identidad visual definitiva (ADR).
+- [x] Identidad visual definitiva (ADR 0005): violeta + cian pastel, sombras, sin animaciones.
 - [ ] Componentes nuevos: CodeBlock con copiar, Diagram (Mermaid o SVG), Tabs.
 - [ ] Sección `/notas` con las explicaciones que salgan de `/explicame`.
 - [ ] Página «Cómo trabajo» completa (principios + flujo con IA como caso de estudio).

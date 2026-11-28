@@ -1,0 +1,38 @@
+# ADR 0005: Identidad «Eléctrica»: pastel, sombras y casi sin movimiento
+
+- Fecha: 2026-11-28
+- Estado: Aceptada (elegida por Santiago entre 3 propuestas)
+
+## Contexto
+
+Se compararon tres identidades sobre la web real (A Terminal, B Editorial, C Eléctrica) con un
+selector temporal en `/sistema`. Santiago eligió C y pidió ajustes.
+
+## Decisión
+
+- **Tipografía**: Space Grotesk para títulos, Inter para texto, JetBrains Mono para código y etiquetas.
+- **Color**: primario violeta pastel (tono 290) para la acción principal, enlaces y foco;
+  **secundario cian pastel** (tono 195) solo en fondos suaves (badges de conceptos, botón
+  secundario, consejos). Rellenos pastel con texto oscuro en los dos temas.
+- **Elevación con sombras, no con bordes**: tarjetas con `--shadow-md`; los bordes quedan solo
+  como separadores (cabecera, pie, filas de una lista).
+- **Badges y avisos con fondo de color**, sin bordes. Los avisos llevan icono (Lucide) y,
+  opcionalmente, botón de cerrar.
+- **Casi sin movimiento**: sin transiciones ni hover en tarjetas; los cambios de color al pasar
+  el cursor son instantáneos.
+- **Iconos**: `@lucide/astro`, importados uno a uno (`@lucide/astro/icons/<nombre>`).
+
+## Alternativas consideradas
+
+- **A · Terminal** (Geist, verde): correcta pero más genérica.
+- **B · Editorial** (Fraunces, terracota): cálida, pero transmite más «blog» que «ingeniería».
+- **Solo primario, sin secundario**: más sobrio, pero los conceptos y el stack se confundían en
+  las tarjetas; el cian los separa sin competir con el violeta.
+
+## Consecuencias
+
+- Positivas: aspecto propio y coherente; menos JavaScript y CSS de animación.
+- Negativas: el pastel tiene poco contraste como color de texto; por eso existen
+  `--accent-text` y `--*-soft-fg` (más oscuros en claro, más claros en oscuro). No usar
+  `--accent` para texto.
+- Cuándo revisarla: si el contraste no pasa una auditoría de accesibilidad (Lighthouse/axe).

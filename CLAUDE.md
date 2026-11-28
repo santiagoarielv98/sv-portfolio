@@ -9,7 +9,7 @@ Mi portfolio público (Astro) y el sistema de diseño que lo sostiene. Las regla
 src/
 ├── styles/tokens.css      tokens: primitivos → semánticos, temas con light-dark()
 ├── styles/global.css      puente tokens → Tailwind 4 (@theme inline) + estilos .prose
-├── components/ui/         sistema de diseño: Button, Badge, Card, Callout, Container, SectionHeading
+├── components/ui/         sistema de diseño: Button, Badge, Card, Callout (con icono y cierre), Container, SectionHeading
 ├── components/            piezas del sitio: Header, Footer, ThemeToggle, ProjectCard, BaseHead
 ├── layouts/               BaseLayout
 ├── content/proyectos/     casos de estudio en MDX (schema en src/content.config.ts)
@@ -36,6 +36,10 @@ pnpm format         # prettier --write .
   `tokens.css` y se muestra en `/sistema`.
 - **Todo componente nuevo de `ui/` aparece en `/sistema`** con sus variantes y cuándo usarlo.
 - **Claro y oscuro siempre**: revisar los dos antes de dar algo por terminado.
+- **Identidad (ADR 0005)**: elevación con sombra (`shadow-md`), no con bordes; badges y avisos con
+  fondo de color; sin transiciones ni hover en tarjetas; `--accent` nunca como color de texto
+  (para eso `text-accent-text`). Secundario (cian) solo en fondos suaves.
+- **Iconos con Lucide**, uno por import: `import Info from '@lucide/astro/icons/info'`.
 - **Cero JavaScript por defecto.** React solo como isla y solo si hay interactividad real (ADR 0002).
 - **Nada inventado en el contenido**: ni métricas, ni experiencia, ni logros. Lo que falte, a
   `docs/roadmap.md` como pregunta.
