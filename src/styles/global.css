@@ -24,6 +24,10 @@
   --color-warning-soft: var(--warning-soft);
   --color-warning-soft-fg: var(--warning-soft-fg);
   --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-soft-fg: var(--danger-soft-fg);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-fg: var(--success-soft-fg);
 
   /* Mismo nombre que el token: Tailwind lo emite en @layer theme y tokens.css (sin capa) gana. */
   --radius-sm: var(--radius-sm);

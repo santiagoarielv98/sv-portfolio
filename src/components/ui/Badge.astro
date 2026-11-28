@@ -1,5 +1,5 @@
 ---
-type Tone = 'neutral' | 'accent' | 'secondary' | 'warning';
+type Tone = 'neutral' | 'accent' | 'secondary' | 'success' | 'warning' | 'danger';
 
 interface Props {
   tone?: Tone;
@@ -12,7 +12,9 @@ const tones: Record<Tone, string> = {
   neutral: 'bg-surface text-muted',
   accent: 'bg-accent-soft text-accent-soft-fg',
   secondary: 'bg-secondary-soft text-secondary-soft-fg',
+  success: 'bg-success-soft text-success-soft-fg',
   warning: 'bg-warning-soft text-warning-soft-fg',
+  danger: 'bg-danger-soft text-danger-soft-fg',
 };
 ---
 

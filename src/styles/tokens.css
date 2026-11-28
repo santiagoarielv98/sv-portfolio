@@ -53,7 +53,15 @@
   --amber-300: oklch(0.86 0.12 85);
   --amber-600: oklch(0.52 0.12 70);
   --amber-850: oklch(0.3 0.06 75);
+  --red-100: oklch(0.95 0.035 20);
+  --red-300: oklch(0.82 0.1 20);
   --red-500: oklch(0.63 0.2 25);
+  --red-600: oklch(0.52 0.17 25);
+  --red-850: oklch(0.3 0.08 20);
+  --green-100: oklch(0.95 0.04 155);
+  --green-300: oklch(0.85 0.11 155);
+  --green-600: oklch(0.5 0.12 155);
+  --green-850: oklch(0.3 0.06 155);
 
   /* ── Semánticos: superficies y texto ─────────────────────────────────── */
   color-scheme: light dark;
@@ -81,7 +89,11 @@
   /* ── Semánticos: estados ─────────────────────────────────────────────── */
   --warning-soft: light-dark(var(--amber-100), var(--amber-850));
   --warning-soft-fg: light-dark(var(--amber-600), var(--amber-300));
-  --danger: var(--red-500);
+  --danger: light-dark(var(--red-600), var(--red-300));
+  --danger-soft: light-dark(var(--red-100), var(--red-850));
+  --danger-soft-fg: light-dark(var(--red-600), var(--red-300));
+  --success-soft: light-dark(var(--green-100), var(--green-850));
+  --success-soft-fg: light-dark(var(--green-600), var(--green-300));
 
   /*
    * ── Elevación: sombras en vez de bordes ───────────────────────────────
@@ -91,15 +103,16 @@
    *   md · tarjetas destacadas, menús desplegables
    *   lg · diálogos y elementos flotantes
    * En oscuro la sombra apenas se ve: ahí la elevación la da sobre todo --elevated (más claro).
-   * Base = propuesta A «Suave». B y C, abajo (temporal hasta elegir).
+   * Base = «Nítida» (la elegida): capas cortas y definidas, como papel apilado.
+   * Dos variantes de la misma familia, abajo (temporal hasta elegir).
    */
   --sh-a: light-dark(oklch(0.3 0.03 var(--neutral-h) / 0.05), oklch(0 0 0 / 0.25));
   --sh-b: light-dark(oklch(0.3 0.03 var(--neutral-h) / 0.08), oklch(0 0 0 / 0.35));
   --sh-c: light-dark(oklch(0.3 0.03 var(--neutral-h) / 0.12), oklch(0 0 0 / 0.5));
-  --shadow-xs: 0 1px 2px var(--sh-a);
-  --shadow-sm: 0 2px 8px -2px var(--sh-b), 0 1px 2px var(--sh-a);
-  --shadow-md: 0 8px 24px -6px var(--sh-b), 0 2px 6px -2px var(--sh-a);
-  --shadow-lg: 0 24px 48px -12px var(--sh-c), 0 4px 12px -4px var(--sh-a);
+  --shadow-xs: 0 1px 1px var(--sh-b);
+  --shadow-sm: 0 1px 2px var(--sh-b), 0 2px 4px var(--sh-a);
+  --shadow-md: 0 1px 3px var(--sh-b), 0 4px 8px var(--sh-a), 0 12px 16px -8px var(--sh-b);
+  --shadow-lg: 0 2px 4px var(--sh-b), 0 8px 16px var(--sh-a), 0 24px 32px -12px var(--sh-c);
 
   /* ── Forma ───────────────────────────────────────────────────────────── */
   --radius-sm: 0.5rem;
@@ -107,19 +120,30 @@
   --radius-lg: 1.25rem;
 }
 
-/* Propuesta B · «Nítida»: capas cortas y definidas, como papel apilado. */
-:root[data-shadow='nitida'] {
-  --shadow-xs: 0 1px 1px var(--sh-b);
-  --shadow-sm: 0 1px 2px var(--sh-b), 0 2px 4px var(--sh-a);
-  --shadow-md: 0 1px 3px var(--sh-b), 0 4px 8px var(--sh-a), 0 12px 16px -8px var(--sh-b);
-  --shadow-lg: 0 2px 4px var(--sh-b), 0 8px 16px var(--sh-a), 0 24px 32px -12px var(--sh-c);
+/*
+ * Variante «Relieve»: la nítida + un brillo de 1 px en el borde superior (luz desde arriba).
+ * Es la que mejor marca la elevación en oscuro, donde las sombras casi no se ven.
+ */
+:root[data-shadow='relieve'] {
+  --sh-luz: light-dark(oklch(1 0 0 / 0.7), oklch(1 0 0 / 0.07));
+  --shadow-xs: inset 0 1px 0 var(--sh-luz), 0 1px 1px var(--sh-b);
+  --shadow-sm: inset 0 1px 0 var(--sh-luz), 0 1px 2px var(--sh-b), 0 2px 4px var(--sh-a);
+  --shadow-md:
+    inset 0 1px 0 var(--sh-luz), 0 1px 3px var(--sh-b), 0 4px 8px var(--sh-a), 0 12px 16px -8px var(--sh-b);
+  --shadow-lg:
+    inset 0 1px 0 var(--sh-luz), 0 2px 4px var(--sh-b), 0 8px 16px var(--sh-a), 0 24px 32px -12px var(--sh-c);
 }
 
-/* Propuesta C · «Teñida»: la forma de A, pero la sombra toma el violeta de la marca. */
-:root[data-shadow='tenida'] {
-  --sh-a: light-dark(oklch(0.5 0.15 var(--primary-h) / 0.08), oklch(0.55 0.18 var(--primary-h) / 0.1));
-  --sh-b: light-dark(oklch(0.5 0.15 var(--primary-h) / 0.13), oklch(0.55 0.18 var(--primary-h) / 0.16));
-  --sh-c: light-dark(oklch(0.5 0.15 var(--primary-h) / 0.2), oklch(0.55 0.18 var(--primary-h) / 0.24));
+/*
+ * Variante «Sólida»: sombra desplazada sin desenfoque, teñida de violeta. Más gráfica y con
+ * personalidad (estilo neo-brutalista suave); crece en distancia con cada nivel.
+ */
+:root[data-shadow='solida'] {
+  --sh-solida: light-dark(oklch(0.82 0.08 var(--primary-h)), oklch(0.35 0.1 var(--primary-h)));
+  --shadow-xs: 1px 1px 0 var(--sh-solida);
+  --shadow-sm: 3px 3px 0 var(--sh-solida);
+  --shadow-md: 5px 5px 0 var(--sh-solida);
+  --shadow-lg: 8px 8px 0 var(--sh-solida);
 }
 
 /* El usuario eligió un tema con el conmutador: se fuerza ese color-scheme. */

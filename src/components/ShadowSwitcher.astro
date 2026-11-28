@@ -4,9 +4,9 @@
  * (docs/roadmap.md).
  */
 const propuestas = [
-  { id: 'suave', nombre: 'A · Suave', detalle: 'Difusa y amplia, casi sin borde visible' },
-  { id: 'nitida', nombre: 'B · Nítida', detalle: 'Capas cortas y definidas, como papel' },
-  { id: 'tenida', nombre: 'C · Teñida', detalle: 'Forma de A con el violeta de la marca' },
+  { id: 'nitida', nombre: 'B · Nítida', detalle: 'La elegida: capas cortas y definidas' },
+  { id: 'relieve', nombre: 'D · Relieve', detalle: 'Nítida + brillo superior; destaca en oscuro' },
+  { id: 'solida', nombre: 'E · Sólida', detalle: 'Desplazada, sin desenfoque, teñida de violeta' },
 ];
 ---
 
@@ -29,12 +29,12 @@ const propuestas = [
 
 <script>
   const raiz = document.documentElement;
-  const actual = raiz.dataset.shadow ?? 'suave';
+  const actual = raiz.dataset.shadow ?? 'nitida';
 
   for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="shadow"]')) {
     radio.checked = radio.value === actual;
     radio.addEventListener('change', () => {
-      if (radio.value === 'suave') delete raiz.dataset.shadow;
+      if (radio.value === 'nitida') delete raiz.dataset.shadow;
       else raiz.dataset.shadow = radio.value;
       try {
         localStorage.setItem('shadow', radio.value);

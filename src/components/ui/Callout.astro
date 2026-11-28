@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import type { NombreIcono } from './icons';
 
-type Tone = 'info' | 'tip' | 'warning';
+type Tone = 'info' | 'tip' | 'success' | 'warning' | 'error';
 
 interface Props {
   tone?: Tone;
@@ -16,7 +16,9 @@ const { tone = 'info', title, dismissible = false } = Astro.props;
 const tones: Record<Tone, { clases: string; icono: NombreIcono }> = {
   info: { clases: 'bg-accent-soft text-accent-soft-fg', icono: 'info' },
   tip: { clases: 'bg-secondary-soft text-secondary-soft-fg', icono: 'consejo' },
+  success: { clases: 'bg-success-soft text-success-soft-fg', icono: 'exito' },
   warning: { clases: 'bg-warning-soft text-warning-soft-fg', icono: 'aviso' },
+  error: { clases: 'bg-danger-soft text-danger-soft-fg', icono: 'error' },
 };
 
 const { clases, icono } = tones[tone];

@@ -22,7 +22,10 @@ const colores = [
   { token: '--accent', uso: 'Acción principal' },
   { token: '--accent-text', uso: 'Texto y enlaces de acento' },
   { token: '--accent-soft', uso: 'Fondos de acento' },
+  { token: '--success-soft', uso: 'Fondos de éxito' },
   { token: '--warning-soft', uso: 'Fondos de aviso' },
+  { token: '--danger-soft', uso: 'Fondos de error' },
+  { token: '--danger', uso: 'Texto y bordes de error (campos)' },
 ];
 
 const tipos = [
@@ -62,9 +65,14 @@ const elevaciones = [
 const sets: { id: SetIconos; nombre: string; detalle: string }[] = [
   { id: 'phosphor', nombre: 'Phosphor · Bold', detalle: 'Licencia MIT, sin atribución. SVG por icono.' },
   {
-    id: 'uicons',
-    nombre: 'Flaticon Uicons · Bold Rounded',
-    detalle: 'Gratis con atribución visible. Extraídos como SVG desde su fuente.',
+    id: 'uicons-bold-reducido',
+    nombre: 'Uicons · Bold Rounded al 88 %',
+    detalle: 'Mismo trazo grueso, icono algo más pequeño dentro de su caja. Flaticon: requiere atribución.',
+  },
+  {
+    id: 'uicons-regular',
+    nombre: 'Uicons · Regular Rounded',
+    detalle: 'El peso intermedio de Flaticon: trazo más fino que Bold. Requiere atribución.',
   },
 ];
 ---
@@ -163,14 +171,14 @@ const sets: { id: SetIconos; nombre: string; detalle: string }[] = [
         Iconos · comparación
       </h2>
       <p class="mb-6 text-sm text-muted">
-        Temporal: los mismos iconos en las dos librerías candidatas. El sitio usa hoy Phosphor Bold.
+        Temporal: los mismos iconos en las tres variantes candidatas. El sitio usa hoy Phosphor Bold.
       </p>
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid gap-4 lg:grid-cols-3">
         {sets.map(({ id, nombre, detalle }) => (
           <Card>
             <p class="font-semibold text-fg">{nombre}</p>
             <p class="mt-1 text-xs text-muted">{detalle}</p>
-            <ul class="mt-5 grid grid-cols-4 gap-y-5">
+            <ul class="mt-5 grid grid-cols-5 gap-y-5">
               {NOMBRES_ICONOS.map((icono) => (
                 <li class="flex flex-col items-center gap-2 text-fg">
                   <Icon name={icono} set={id} class="size-6" />
@@ -214,7 +222,9 @@ const sets: { id: SetIconos; nombre: string; detalle: string }[] = [
           <Badge>neutral</Badge>
           <Badge tone="accent">accent</Badge>
           <Badge tone="secondary">secondary</Badge>
+          <Badge tone="success">success</Badge>
           <Badge tone="warning">warning</Badge>
+          <Badge tone="danger">danger</Badge>
         </Card>
         <p class="mt-2 text-sm text-muted">
           Para estados y etiquetas cortas, nunca como botón. Primario para lo importante, secundario para
@@ -229,8 +239,14 @@ const sets: { id: SetIconos; nombre: string; detalle: string }[] = [
           <Callout tone="tip" title="Consejo" dismissible>
             Algo útil pero opcional. Este se puede cerrar.
           </Callout>
+          <Callout tone="success" title="Hecho">
+            Algo salió bien: el despliegue terminó sin errores.
+          </Callout>
           <Callout tone="warning" title="Aviso" dismissible>
             Algo que puede salir mal si no se tiene en cuenta.
+          </Callout>
+          <Callout tone="error" title="Error">
+            Algo falló y hay que actuar: el build no compila.
           </Callout>
         </div>
         <p class="mt-2 text-sm text-muted">
