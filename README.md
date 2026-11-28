@@ -16,6 +16,14 @@ pnpm dev        # http://localhost:4321
 pnpm check      # tipos + formato + build
 ```
 
+## Cómo lo construí
+
+Con [Claude Code](https://claude.com/claude-code) como compañero de programación, dentro de un
+flujo propio: un documento de principios que manda sobre cualquier sugerencia, un briefing antes
+de cada tarea, un control antes de cada commit (tipos, formato, build y revisión del diff) y
+decisiones documentadas como ADRs. La IA escribe rápido; el criterio, la revisión de cada cambio
+y la responsabilidad sobre el código son míos.
+
 ## Decisiones
 
 En [`docs/adr/`](docs/adr/): por qué Astro, por qué el sistema de diseño vive aquí por ahora y

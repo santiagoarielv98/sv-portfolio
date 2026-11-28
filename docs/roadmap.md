@@ -10,21 +10,28 @@
 - Comprobado: `pnpm check` en verde; revisado en el navegador en escritorio y móvil (375 px), en
   claro y oscuro.
 
+## Decisiones tomadas (2026-11-28)
+
+- Experiencia laboral: **sí, con detalle** (empresa, rol, fechas y 2-3 logros, solo lo público).
+- Identidad visual: elegir entre **3 propuestas** (selector en `/sistema`).
+- Deploy: **Cloudflare** (ADR 0004, pasos en `docs/deploy.md`).
+- Uso de IA: **transparente** en README y casos de estudio; commits limpios
+  (`proyectos/docs/decisiones/0002`).
+
 ## Preguntas para Santiago (bloquean contenido, no código)
 
+- [ ] **Experiencia**: datos de cada puesto (empresa, rol, fechas, qué hiciste y qué se puede
+      contar públicamente).
 - [ ] **Titular y bio**: el texto de inicio y de «Sobre mí» es un borrador. ¿Te representa?
-- [ ] **Experiencia laboral**: ¿quieres una sección de experiencia (Zertify y anteriores)? ¿Qué se
-      puede contar públicamente?
+- [ ] **Identidad**: ¿cuál de las 3 propuestas (A Terminal, B Editorial, C Eléctrica)?
 - [ ] **Foto o avatar**: ¿sí o no?
-- [ ] **Identidad visual**: el verde y Geist son provisionales. Trae 2-3 webs que te gusten.
 - [ ] **Contacto**: ¿solo LinkedIn y GitHub, o también email?
-- [ ] **Dominio y deploy**: ¿sustituimos el portfolio actual de `santiagoarielv98.vercel.app`?
 
 ## v0.2 · publicar
 
-- [ ] Crear repo en GitHub y primer commit.
-- [ ] CI (GitHub Actions) con `pnpm check`.
-- [ ] Deploy en Vercel (o Cloudflare Pages) con previews por rama.
+- [x] Repo en GitHub (`santiagoarielv98/sv-portfolio`, público).
+- [x] CI (GitHub Actions) con `pnpm check`: verde.
+- [ ] Deploy en Cloudflare con previews por rama (`docs/deploy.md`).
 - [ ] Imagen Open Graph y favicon propios.
 - [ ] Lighthouse ≥ 95 en las cuatro categorías; anotar resultados en el caso de estudio.
 
