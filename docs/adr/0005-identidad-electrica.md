@@ -14,13 +14,16 @@ selector temporal en `/sistema`. Santiago eligió C y pidió ajustes.
 - **Color**: primario violeta pastel (tono 290) para la acción principal, enlaces y foco;
   **secundario cian pastel** (tono 195) solo en fondos suaves (badges de conceptos, botón
   secundario, consejos). Rellenos pastel con texto oscuro en los dos temas.
-- **Elevación con sombras, no con bordes**: tarjetas con `--shadow-md`; los bordes quedan solo
-  como separadores (cabecera, pie, filas de una lista).
-- **Badges y avisos con fondo de color**, sin bordes. Los avisos llevan icono (Lucide) y,
+- **Elevación con sombras, no con bordes**: tarjetas con `--shadow-sm`; los bordes quedan solo
+  como separadores (pie, filas de una lista).
+- **Badges y avisos con fondo de color**, sin bordes. Los avisos llevan icono (20 px) y,
   opcionalmente, botón de cerrar.
 - **Casi sin movimiento**: sin transiciones ni hover en tarjetas; los cambios de color al pasar
   el cursor son instantáneos.
-- **Iconos**: `@lucide/astro`, importados uno a uno (`@lucide/astro/icons/<nombre>`).
+- **Iconos**: componente propio `<Icon>` con nombres semánticos. Librería en comparación (Phosphor
+  Bold o Flaticon Uicons Bold Rounded); Lucide descartado por trazo demasiado fino.
+- **Navbar** sólida (`--elevated`), sin borde ni transparencia.
+- **Elevación**: escala de 4 niveles (`--shadow-xs/sm/md/lg`); estilo de sombra en comparación.
 
 ## Alternativas consideradas
 

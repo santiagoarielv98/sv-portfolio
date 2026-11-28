@@ -39,7 +39,10 @@ pnpm format         # prettier --write .
 - **Identidad (ADR 0005)**: elevación con sombra (`shadow-md`), no con bordes; badges y avisos con
   fondo de color; sin transiciones ni hover en tarjetas; `--accent` nunca como color de texto
   (para eso `text-accent-text`). Secundario (cian) solo en fondos suaves.
-- **Iconos con Lucide**, uno por import: `import Info from '@lucide/astro/icons/info'`.
+- **Iconos solo con `<Icon name="…" />`** (`src/components/ui/Icon.astro`), con nombres semánticos
+  (`aviso`, `cerrar`…) definidos en `src/components/ui/icons/`. Para un icono nuevo, se añade ahí.
+- **Bordes solo para separar** (pie, filas de una lista, bloque de metadatos en móvil). Nunca para
+  contornear tarjetas, badges, avisos ni la navbar.
 - **Cero JavaScript por defecto.** React solo como isla y solo si hay interactividad real (ADR 0002).
 - **Nada inventado en el contenido**: ni métricas, ni experiencia, ni logros. Lo que falte, a
   `docs/roadmap.md` como pregunta.
