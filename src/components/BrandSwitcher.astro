@@ -1,0 +1,46 @@
+---
+/**
+ * Temporal: compara las 3 propuestas de identidad en toda la web. Se borra al elegir una
+ * (docs/roadmap.md).
+ */
+const marcas = [
+  { id: 'terminal', nombre: 'A · Terminal', detalle: 'Geist · verde · técnico' },
+  { id: 'editorial', nombre: 'B · Editorial', detalle: 'Fraunces + Inter · terracota · cálido' },
+  { id: 'electrica', nombre: 'C · Eléctrica', detalle: 'Space Grotesk + Inter · violeta · redondeado' },
+];
+---
+
+<fieldset class="rounded-lg border border-dashed border-border-strong p-4">
+  <legend class="px-2 font-mono text-xs tracking-widest text-subtle uppercase">
+    Propuestas de identidad · se aplica a toda la web
+  </legend>
+  <div class="grid gap-2 sm:grid-cols-3">
+    {marcas.map((marca) => (
+      <label class="flex cursor-pointer flex-col rounded-md border border-border bg-elevated px-4 py-3 transition-colors hover:border-border-strong has-checked:border-accent has-checked:bg-accent-soft">
+        <span class="flex items-center gap-2 text-sm font-medium text-fg">
+          <input type="radio" name="brand" value={marca.id} class="accent-(--accent)" />
+          {marca.nombre}
+        </span>
+        <span class="mt-1 pl-5 text-xs text-muted">{marca.detalle}</span>
+      </label>
+    ))}
+  </div>
+</fieldset>
+
+<script>
+  const raiz = document.documentElement;
+  const actual = raiz.dataset.brand ?? 'terminal';
+
+  for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="brand"]')) {
+    radio.checked = radio.value === actual;
+    radio.addEventListener('change', () => {
+      if (radio.value === 'terminal') delete raiz.dataset.brand;
+      else raiz.dataset.brand = radio.value;
+      try {
+        localStorage.setItem('brand', radio.value);
+      } catch {
+        // Sin almacenamiento: la elección dura hasta recargar.
+      }
+    });
+  }
+</script>

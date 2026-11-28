@@ -1,6 +1,11 @@
 ---
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
+// Temporal: tipografías de las propuestas de identidad (se quitan al elegir una).
+import '@fontsource-variable/inter';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import { perfil } from '../data/perfil';
 
@@ -35,5 +40,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   try {
     const theme = localStorage.getItem('theme');
     if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    // Temporal: propuesta de identidad elegida en /sistema.
+    const brand = localStorage.getItem('brand');
+    if (brand === 'editorial' || brand === 'electrica') document.documentElement.dataset.brand = brand;
   } catch {}
 </script>

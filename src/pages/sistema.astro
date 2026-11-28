@@ -6,6 +6,7 @@ import Button from '../components/ui/Button.astro';
 import Badge from '../components/ui/Badge.astro';
 import Card from '../components/ui/Card.astro';
 import Callout from '../components/ui/Callout.astro';
+import BrandSwitcher from '../components/BrandSwitcher.astro';
 
 const colores = [
   { token: '--bg', uso: 'Fondo de página' },
@@ -23,13 +24,17 @@ const colores = [
 ];
 
 const tipos = [
-  { clase: 'text-5xl font-semibold tracking-tight', nombre: 'Display · 48', texto: 'Casos de estudio' },
   {
-    clase: 'text-3xl font-semibold tracking-tight',
+    clase: 'font-heading text-5xl font-semibold tracking-tight',
+    nombre: 'Display · 48',
+    texto: 'Casos de estudio',
+  },
+  {
+    clase: 'font-heading text-3xl font-semibold tracking-tight',
     nombre: 'Título · 30',
     texto: 'Lo que estoy construyendo',
   },
-  { clase: 'text-lg font-semibold', nombre: 'Subtítulo · 18', texto: 'Tres decisiones' },
+  { clase: 'font-heading text-lg font-semibold', nombre: 'Subtítulo · 18', texto: 'Tres decisiones' },
   {
     clase: 'text-base',
     nombre: 'Cuerpo · 16',
@@ -58,6 +63,8 @@ const radios = ['--radius-sm', '--radius-md', '--radius-lg'];
       description="Tokens en dos niveles (primitivos y semánticos), tema claro y oscuro con light-dark() y componentes que solo usan tokens semánticos. Cambia el tema arriba a la derecha para ver cómo responde todo."
     />
 
+    <BrandSwitcher />
+
     <!-- Color -->
     <section class="mt-16" aria-labelledby="color">
       <h2 id="color" class="mb-6 text-xl font-semibold">
@@ -81,7 +88,11 @@ const radios = ['--radius-sm', '--radius-md', '--radius-lg'];
       <h2 id="tipografia" class="mb-6 text-xl font-semibold">
         Tipografía
       </h2>
-      <p class="mb-6 text-sm text-muted">Geist para texto y Geist Mono para etiquetas y código.</p>
+      <p class="mb-6 text-sm text-muted">
+        Tres papeles: <code class="font-mono text-xs">--font-display</code> para títulos,{' '}
+        <code class="font-mono text-xs">--font-body</code> para texto y{' '}
+        <code class="font-mono text-xs">--font-code</code> para etiquetas y código.
+      </p>
       <div class="divide-y divide-border rounded-lg border border-border">
         {tipos.map(({ clase, nombre, texto }) => (
           <div class="flex flex-col gap-2 p-5 sm:flex-row sm:items-baseline sm:gap-8">

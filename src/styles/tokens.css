@@ -11,27 +11,35 @@
  */
 
 :root {
-  /* ── Primitivos: neutros (tono frío, 250°) ───────────────────────────── */
-  --gray-0: oklch(0.995 0.002 250);
-  --gray-50: oklch(0.975 0.003 250);
-  --gray-100: oklch(0.955 0.004 250);
-  --gray-200: oklch(0.91 0.005 250);
-  --gray-300: oklch(0.85 0.006 250);
-  --gray-500: oklch(0.6 0.01 250);
-  --gray-600: oklch(0.5 0.012 250);
-  --gray-700: oklch(0.4 0.012 250);
-  --gray-750: oklch(0.32 0.012 250);
-  --gray-800: oklch(0.26 0.01 250);
-  --gray-850: oklch(0.215 0.009 250);
-  --gray-900: oklch(0.185 0.008 250);
-  --gray-950: oklch(0.155 0.007 250);
+  /* ── Marca: 3 parámetros + 3 tipografías (ver bloques [data-brand] abajo) ── */
+  --neutral-h: 250; /* tono de los grises */
+  --brand-h: 155; /* tono del acento */
+  --brand-c: 0.17; /* saturación del acento */
+  --font-body: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-body);
+  --font-code: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
 
-  /* ── Primitivos: acento (verde «señal», provisional: docs/roadmap.md) ── */
-  --green-400: oklch(0.8 0.17 155);
-  --green-500: oklch(0.72 0.17 155);
-  --green-600: oklch(0.62 0.16 155);
-  --green-700: oklch(0.5 0.13 155);
-  --green-950: oklch(0.2 0.04 155);
+  /* ── Primitivos: neutros ─────────────────────────────────────────────── */
+  --gray-0: oklch(0.995 0.002 var(--neutral-h));
+  --gray-50: oklch(0.975 0.003 var(--neutral-h));
+  --gray-100: oklch(0.955 0.004 var(--neutral-h));
+  --gray-200: oklch(0.91 0.005 var(--neutral-h));
+  --gray-300: oklch(0.85 0.006 var(--neutral-h));
+  --gray-500: oklch(0.6 0.01 var(--neutral-h));
+  --gray-600: oklch(0.5 0.012 var(--neutral-h));
+  --gray-700: oklch(0.4 0.012 var(--neutral-h));
+  --gray-750: oklch(0.32 0.012 var(--neutral-h));
+  --gray-800: oklch(0.26 0.01 var(--neutral-h));
+  --gray-850: oklch(0.215 0.009 var(--neutral-h));
+  --gray-900: oklch(0.185 0.008 var(--neutral-h));
+  --gray-950: oklch(0.155 0.007 var(--neutral-h));
+
+  /* ── Primitivos: acento ──────────────────────────────────────────────── */
+  --brand-400: oklch(0.8 var(--brand-c) var(--brand-h));
+  --brand-500: oklch(0.72 var(--brand-c) var(--brand-h));
+  --brand-600: oklch(0.62 calc(var(--brand-c) * 0.95) var(--brand-h));
+  --brand-700: oklch(0.5 calc(var(--brand-c) * 0.8) var(--brand-h));
+  --brand-950: oklch(0.2 0.04 var(--brand-h));
 
   --red-500: oklch(0.63 0.2 25);
   --amber-500: oklch(0.78 0.15 75);
@@ -48,11 +56,14 @@
   --border: light-dark(var(--gray-200), var(--gray-800));
   --border-strong: light-dark(var(--gray-300), var(--gray-750));
 
-  --accent: light-dark(var(--green-600), var(--green-500));
-  --accent-hover: light-dark(var(--green-700), var(--green-400));
-  --accent-fg: var(--green-950);
-  --accent-text: light-dark(var(--green-700), var(--green-400));
-  --accent-soft: light-dark(oklch(0.62 0.16 155 / 0.1), oklch(0.72 0.17 155 / 0.12));
+  --accent: light-dark(var(--brand-600), var(--brand-500));
+  --accent-hover: light-dark(var(--brand-700), var(--brand-400));
+  --accent-fg: var(--brand-950);
+  --accent-text: light-dark(var(--brand-700), var(--brand-400));
+  --accent-soft: light-dark(
+    oklch(0.62 var(--brand-c) var(--brand-h) / 0.1),
+    oklch(0.72 var(--brand-c) var(--brand-h) / 0.12)
+  );
 
   --danger: var(--red-500);
   --warning: var(--amber-500);
@@ -66,6 +77,35 @@
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/*
+ * Propuestas de identidad (temporal: docs/roadmap.md). Cada marca cambia solo parámetros y
+ * tipografías; los componentes no se enteran. Al elegir una, se queda como valor de :root y se
+ * borran estos bloques y el selector de /sistema.
+ */
+:root[data-brand='editorial'] {
+  --neutral-h: 70;
+  --brand-h: 40;
+  --brand-c: 0.15;
+  --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-code: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+}
+
+:root[data-brand='electrica'] {
+  --neutral-h: 280;
+  --brand-h: 290;
+  --brand-c: 0.2;
+  --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-code: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
 }
 
 /* El usuario eligió un tema con el conmutador: se fuerza ese color-scheme. */
