@@ -1,0 +1,40 @@
+---
+import Container from './ui/Container.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { perfil } from '../data/perfil';
+
+const enlaces = [
+  { href: '/proyectos/', texto: 'Proyectos' },
+  { href: '/sistema/', texto: 'Sistema' },
+  { href: '/sobre-mi/', texto: 'Sobre mí' },
+];
+
+const actual = Astro.url.pathname;
+const esActual = (href: string) => actual === href || actual.startsWith(href);
+---
+
+<header class="sticky top-0 z-20 border-b border-border bg-bg/80 backdrop-blur-md">
+  <Container class="flex h-14 items-center justify-between gap-4">
+    <a href="/" class="group flex items-center gap-2 font-semibold tracking-tight">
+      <span
+        class="grid size-7 place-items-center rounded-sm bg-accent font-mono text-xs text-accent-fg"
+        aria-hidden="true"
+      >
+        sv
+      </span>
+      <span class="hidden sm:inline">{perfil.nombreCorto}</span>
+    </a>
+    <nav aria-label="Principal" class="flex items-center gap-1">
+      {enlaces.map(({ href, texto }) => (
+        <a
+          href={href}
+          aria-current={esActual(href) ? 'page' : undefined}
+          class="rounded-md px-2.5 py-1.5 text-sm text-muted transition-colors hover:text-fg aria-[current=page]:text-fg"
+        >
+          {texto}
+        </a>
+      ))}
+      <ThemeToggle />
+    </nav>
+  </Container>
+</header>

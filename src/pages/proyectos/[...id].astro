@@ -1,0 +1,81 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Button from '../../components/ui/Button.astro';
+import { ETIQUETA_ESTADO, formatearFecha, getProyectos, type Proyecto } from '../../lib/proyectos';
+
+export const getStaticPaths = (async () => {
+  const proyectos = await getProyectos();
+  return proyectos.map((proyecto) => ({ params: { id: proyecto.id }, props: { proyecto } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  proyecto: Proyecto;
+}
+
+const { proyecto } = Astro.props;
+const { titulo, resumen, estado, fecha, stack, conceptos, repo, demo } = proyecto.data;
+const { Content } = await render(proyecto);
+---
+
+<BaseLayout title={titulo} description={resumen}>
+  <Container class="py-16 sm:py-20">
+    <a href="/proyectos/" class="font-mono text-xs text-muted hover:text-fg">
+      ← Proyectos
+    </a>
+
+    <header class="mt-6 max-w-3xl">
+      <div class="mb-4 flex flex-wrap items-center gap-2">
+        <Badge tone={estado === 'publicado' ? 'accent' : 'outline'}>{ETIQUETA_ESTADO[estado]}</Badge>
+        <span class="font-mono text-xs text-subtle">{formatearFecha(fecha)}</span>
+      </div>
+      <h1 class="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{titulo}</h1>
+      <p class="mt-4 text-lg text-pretty text-muted">{resumen}</p>
+      {(repo || demo) && (
+        <div class="mt-6 flex flex-wrap gap-3">
+          {demo && (
+            <Button href={demo} external>
+              Ver demo
+            </Button>
+          )}
+          {repo && (
+            <Button href={repo} variant="secondary" external>
+              Código
+            </Button>
+          )}
+        </div>
+      )}
+    </header>
+
+    <div class="mt-12 grid gap-12 lg:grid-cols-[1fr_220px]">
+      <article class="prose min-w-0">
+        <Content />
+      </article>
+      <aside class="order-first space-y-6 border-b border-border pb-8 lg:order-none lg:sticky lg:top-24 lg:self-start lg:border-b-0 lg:pb-0">
+        <div>
+          <p class="mb-2 font-mono text-xs tracking-widest text-subtle uppercase">Conceptos</p>
+          <ul class="flex flex-wrap gap-1.5">
+            {conceptos.map((c) => (
+              <li>
+                <Badge tone="accent">{c}</Badge>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p class="mb-2 font-mono text-xs tracking-widest text-subtle uppercase">Stack</p>
+          <ul class="flex flex-wrap gap-1.5">
+            {stack.map((s) => (
+              <li>
+                <Badge>{s}</Badge>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </Container>
+</BaseLayout>

@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Button from '../components/ui/Button.astro';
+import Badge from '../components/ui/Badge.astro';
+import Card from '../components/ui/Card.astro';
+import Callout from '../components/ui/Callout.astro';
+
+const colores = [
+  { token: '--bg', uso: 'Fondo de página' },
+  { token: '--surface', uso: 'Secciones y fondos suaves' },
+  { token: '--elevated', uso: 'Tarjetas y elementos elevados' },
+  { token: '--fg', uso: 'Texto principal' },
+  { token: '--muted', uso: 'Texto secundario' },
+  { token: '--subtle', uso: 'Texto terciario y etiquetas' },
+  { token: '--border', uso: 'Bordes por defecto' },
+  { token: '--border-strong', uso: 'Bordes con más presencia' },
+  { token: '--accent', uso: 'Acción principal' },
+  { token: '--accent-text', uso: 'Texto y enlaces de acento' },
+  { token: '--accent-soft', uso: 'Fondos de acento' },
+  { token: '--warning', uso: 'Avisos' },
+];
+
+const tipos = [
+  { clase: 'text-5xl font-semibold tracking-tight', nombre: 'Display · 48', texto: 'Casos de estudio' },
+  {
+    clase: 'text-3xl font-semibold tracking-tight',
+    nombre: 'Título · 30',
+    texto: 'Lo que estoy construyendo',
+  },
+  { clase: 'text-lg font-semibold', nombre: 'Subtítulo · 18', texto: 'Tres decisiones' },
+  {
+    clase: 'text-base',
+    nombre: 'Cuerpo · 16',
+    texto: 'Cada proyecto existe para aprender un concepto a fondo.',
+  },
+  { clase: 'text-sm text-muted', nombre: 'Secundario · 14', texto: 'Texto de apoyo y descripciones.' },
+  {
+    clase: 'font-mono text-xs tracking-widest uppercase text-accent-text',
+    nombre: 'Etiqueta · mono 12',
+    texto: 'En el laboratorio',
+  },
+];
+
+const radios = ['--radius-sm', '--radius-md', '--radius-lg'];
+---
+
+<BaseLayout
+  title="Sistema de diseño"
+  description="Tokens, tipografía y componentes del sistema de diseño de este portfolio."
+>
+  <Container class="py-16 sm:py-20">
+    <SectionHeading
+      as="h1"
+      eyebrow="Sistema de diseño · v0.1"
+      title="Las piezas de esta web"
+      description="Tokens en dos niveles (primitivos y semánticos), tema claro y oscuro con light-dark() y componentes que solo usan tokens semánticos. Cambia el tema arriba a la derecha para ver cómo responde todo."
+    />
+
+    <!-- Color -->
+    <section class="mt-16" aria-labelledby="color">
+      <h2 id="color" class="mb-6 text-xl font-semibold">
+        Color semántico
+      </h2>
+      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        {colores.map(({ token, uso }) => (
+          <li class="overflow-hidden rounded-md border border-border bg-elevated">
+            <div class="h-16 border-b border-border" style={`background: var(${token})`} />
+            <div class="p-3">
+              <p class="font-mono text-xs text-fg">{token}</p>
+              <p class="mt-0.5 text-xs text-muted">{uso}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Tipografía -->
+    <section class="mt-16" aria-labelledby="tipografia">
+      <h2 id="tipografia" class="mb-6 text-xl font-semibold">
+        Tipografía
+      </h2>
+      <p class="mb-6 text-sm text-muted">Geist para texto y Geist Mono para etiquetas y código.</p>
+      <div class="divide-y divide-border rounded-lg border border-border">
+        {tipos.map(({ clase, nombre, texto }) => (
+          <div class="flex flex-col gap-2 p-5 sm:flex-row sm:items-baseline sm:gap-8">
+            <p class="w-40 shrink-0 font-mono text-xs text-subtle">{nombre}</p>
+            <p class={clase}>{texto}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Forma -->
+    <section class="mt-16" aria-labelledby="forma">
+      <h2 id="forma" class="mb-6 text-xl font-semibold">
+        Radios
+      </h2>
+      <ul class="flex flex-wrap gap-6">
+        {radios.map((token) => (
+          <li class="text-center">
+            <div
+              class="size-20 border-2 border-accent bg-accent-soft"
+              style={`border-radius: var(${token})`}
+            />
+            <p class="mt-2 font-mono text-xs text-muted">{token}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Componentes -->
+    <section class="mt-16 space-y-10" aria-labelledby="componentes">
+      <h2 id="componentes" class="text-xl font-semibold">
+        Componentes
+      </h2>
+
+      <div>
+        <h3 class="mb-3 font-mono text-sm text-muted">Button</h3>
+        <Card class="flex flex-wrap items-center gap-3">
+          <Button>Primario</Button>
+          <Button variant="secondary">Secundario</Button>
+          <Button variant="ghost">Fantasma</Button>
+          <Button size="sm">Pequeño</Button>
+          <Button disabled>Deshabilitado</Button>
+        </Card>
+        <p class="mt-2 text-sm text-muted">
+          Un solo primario por vista. Con <code class="font-mono text-xs">href</code> se renderiza como
+          enlace.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="mb-3 font-mono text-sm text-muted">Badge</h3>
+        <Card class="flex flex-wrap items-center gap-2">
+          <Badge>neutral</Badge>
+          <Badge tone="accent">accent</Badge>
+          <Badge tone="outline">outline</Badge>
+          <Badge tone="warning">warning</Badge>
+        </Card>
+        <p class="mt-2 text-sm text-muted">Para estados y etiquetas cortas, nunca como botón.</p>
+      </div>
+
+      <div>
+        <h3 class="mb-3 font-mono text-sm text-muted">Callout</h3>
+        <div class="space-y-3">
+          <Callout title="Información">Un dato que el lector no debería saltarse.</Callout>
+          <Callout tone="warning" title="Aviso">
+            Algo que puede salir mal si no se tiene en cuenta.
+          </Callout>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="mb-3 font-mono text-sm text-muted">Card</h3>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <Card>
+            <p class="font-semibold">Estática</p>
+            <p class="mt-1 text-sm text-muted">Agrupa contenido relacionado.</p>
+          </Card>
+          <Card interactive>
+            <p class="font-semibold">Interactiva</p>
+            <p class="mt-1 text-sm text-muted">Para tarjetas que son enlaces: pasa el cursor.</p>
+          </Card>
+        </div>
+      </div>
+    </section>
+  </Container>
+</BaseLayout>

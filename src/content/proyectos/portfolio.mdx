@@ -1,0 +1,67 @@
+---
+titulo: Portfolio y sistema de diseño
+resumen: Esta web. Un sistema de diseño propio con tokens y temas claro/oscuro, y un sitio de contenido rápido donde publico mis casos de estudio.
+estado: en-curso
+fecha: 2026-11-28
+stack: [Astro, TypeScript, Tailwind CSS, MDX]
+conceptos: [design tokens, accesibilidad, temas, contenido tipado]
+destacado: true
+---
+
+import Callout from '../../components/ui/Callout.astro';
+
+<Callout title="Caso de estudio en curso">
+  Esta es la primera versión. Lo voy completando a medida que itero la web; las secciones vacías están
+  marcadas.
+</Callout>
+
+## El problema
+
+Quería un portfolio que no fuera una lista de capturas, sino un sitio donde explicar cómo pienso:
+qué problema resuelve cada proyecto, qué decidí y por qué. Y quería entender de verdad cómo se
+construye un sistema de diseño, en vez de usar uno hecho sin saber por qué funciona.
+
+## Restricciones
+
+- Tenía que estar publicado pronto: mejor una v1 pequeña en línea que una perfecta sin terminar.
+- Rápido y accesible, sin JavaScript que no haga falta.
+- El sistema de diseño tenía que poder reutilizarse en mis siguientes proyectos, que serán React.
+
+## Arquitectura
+
+Astro genera páginas estáticas. Los casos de estudio son archivos MDX validados con un schema
+de Zod: si un proyecto no tiene título o su estado no es válido, la web no compila.
+
+```
+tokens.css      primitivos (grises, acento, radios) → semánticos (--bg, --fg, --accent…)
+global.css      puente tokens → utilidades de Tailwind (@theme inline)
+components/ui/  Button, Badge, Card, Callout… solo usan tokens semánticos
+content/        casos de estudio en MDX, tipados
+pages/          inicio, proyectos, sistema de diseño, sobre mí
+```
+
+## Tres decisiones
+
+**Astro en lugar de Next.js.** Es un sitio de contenido: Astro sirve HTML sin JavaScript por
+defecto y deja meter componentes React solo donde haga falta interactividad. Next.js habría
+añadido un runtime que esta web no necesita. Mis proyectos full stack sí van en Next.js.
+
+**Tokens en dos niveles.** Los componentes nunca usan un color concreto, sino un papel
+(`--bg`, `--accent`…). Cambiar de tema o de marca es tocar un solo archivo.
+
+**`light-dark()` para los temas.** Cada token declara su valor claro y oscuro en una sola línea
+y el navegador elige según `color-scheme`. Evita duplicar toda la paleta en un bloque oscuro.
+
+## Lo que salió mal
+
+_Pendiente: lo escribo al cerrar la v1._
+
+## Cómo sé que funciona
+
+- La compilación valida el contenido y los tipos (`astro check`).
+- Contraste revisado en claro y oscuro.
+- _Pendiente: Lighthouse y prueba con lector de pantalla._
+
+## Qué cambiaría
+
+_Pendiente._

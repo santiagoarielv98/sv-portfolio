@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Button from '../components/ui/Button.astro';
+import Badge from '../components/ui/Badge.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { perfil } from '../data/perfil';
+import { laboratorio } from '../data/laboratorio';
+import { getProyectos } from '../lib/proyectos';
+
+const proyectos = await getProyectos();
+
+const principios = [
+  {
+    titulo: 'Entender antes que terminar',
+    texto: 'Uso IA a diario, pero no publico nada que no pueda explicar línea a línea.',
+  },
+  {
+    titulo: 'Publicado antes que perfecto',
+    texto: 'Versiones pequeñas en producción, mejoradas en público.',
+  },
+  {
+    titulo: 'Decisiones por escrito',
+    texto: 'Cada elección importante queda en un ADR con sus alternativas.',
+  },
+];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-border">
+    <div
+      class="pointer-events-none absolute inset-0 [background-image:linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_top_left,black_20%,transparent_70%)] opacity-60"
+      aria-hidden="true"
+    ></div>
+    <Container class="relative py-20 sm:py-28">
+      <p class="mb-5 flex items-center gap-2 font-mono text-xs text-muted">
+        <span class="relative flex size-2">
+          <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden"></span>
+          <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
+        </span>
+        {perfil.rol} · {perfil.ubicacion}
+      </p>
+      <h1 class="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+        <span class="block">Hola, soy {perfil.nombreCorto}.</span>
+        <span class="text-muted">{perfil.titular}</span>
+      </h1>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <Button href="/proyectos/">Ver proyectos</Button>
+        <Button href={perfil.enlaces.github} variant="secondary" external>
+          GitHub
+        </Button>
+        <Button href={perfil.enlaces.linkedin} variant="ghost" external>
+          LinkedIn
+        </Button>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Proyectos -->
+  <section class="py-20">
+    <Container>
+      <SectionHeading
+        eyebrow="Proyectos"
+        title="Lo que estoy construyendo"
+        description="Cada proyecto existe para aprender un concepto a fondo y poder explicarlo: el problema, las decisiones y lo que salió mal."
+      />
+      <div class="grid gap-4 sm:grid-cols-2">
+        {proyectos.map((proyecto) => (
+          <ProjectCard proyecto={proyecto} />
+        ))}
+      </div>
+
+      <div class="mt-10 rounded-lg border border-dashed border-border-strong p-6">
+        <p class="mb-4 font-mono text-xs tracking-widest text-subtle uppercase">
+          En el laboratorio · próximamente
+        </p>
+        <ul class="grid gap-5 sm:grid-cols-3">
+          {laboratorio.map((idea) => (
+            <li>
+              <p class="font-mono text-sm font-medium text-fg">{idea.nombre}</p>
+              <p class="mt-1 text-sm text-muted">{idea.descripcion}</p>
+              <p class="mt-2 font-mono text-xs text-subtle">{idea.conceptos.join(' · ')}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Cómo trabajo -->
+  <section class="border-y border-border bg-surface py-20">
+    <Container>
+      <SectionHeading eyebrow="Cómo trabajo" title="Tres reglas que sigo en todos mis proyectos" />
+      <ol class="grid gap-8 sm:grid-cols-3">
+        {principios.map((p, i) => (
+          <li>
+            <p class="font-mono text-sm text-accent-text">0{i + 1}</p>
+            <h3 class="mt-2 font-semibold text-fg">{p.titulo}</h3>
+            <p class="mt-1.5 text-sm text-muted">{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-10 text-sm">
+        <a href="/sobre-mi/#como-trabajo" class="text-accent-text underline">
+          Más sobre cómo trabajo →
+        </a>
+      </p>
+    </Container>
+  </section>
+
+  <!-- Stack -->
+  <section class="py-20">
+    <Container>
+      <SectionHeading eyebrow="Stack" title="Con qué trabajo" />
+      <dl class="grid gap-6 sm:grid-cols-2">
+        {(
+          [
+            ['Frontend', perfil.stack.frontend],
+            ['Backend', perfil.stack.backend],
+            ['Datos', perfil.stack.datos],
+            ['Aprendiendo ahora', perfil.stack.aprendiendo],
+          ] as const
+        ).map(([titulo, items]) => (
+          <div>
+            <dt class="mb-2 text-sm font-medium text-fg">{titulo}</dt>
+            <dd class="flex flex-wrap gap-1.5">
+              {items.map((item) => (
+                <Badge tone={titulo === 'Aprendiendo ahora' ? 'accent' : 'neutral'}>{item}</Badge>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Container>
+  </section>
+</BaseLayout>

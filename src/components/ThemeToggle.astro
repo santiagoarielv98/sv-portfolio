@@ -1,0 +1,77 @@
+---
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  class="inline-flex size-9 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface hover:text-fg"
+  aria-label="Cambiar tema"
+>
+  <!-- Sol: visible en oscuro (pasa a claro) -->
+  <svg
+    class="theme-icon-sun size-[18px]"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+  </svg>
+  <!-- Luna: visible en claro (pasa a oscuro) -->
+  <svg
+    class="theme-icon-moon size-[18px]"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>
+  </svg>
+</button>
+
+<style>
+  /* El icono depende del tema efectivo: el elegido o, si no hay, el del sistema. */
+  .theme-icon-sun {
+    display: none;
+  }
+  :global([data-theme='dark']) .theme-icon-sun {
+    display: block;
+  }
+  :global([data-theme='dark']) .theme-icon-moon {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .theme-icon-sun {
+      display: block;
+    }
+    :global(:root:not([data-theme='light'])) .theme-icon-moon {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  function temaEfectivo(): 'light' | 'dark' {
+    const elegido = document.documentElement.dataset.theme;
+    if (elegido === 'light' || elegido === 'dark') return elegido;
+    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  for (const boton of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+    boton.addEventListener('click', () => {
+      const siguiente = temaEfectivo() === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = siguiente;
+      try {
+        localStorage.setItem('theme', siguiente);
+      } catch {
+        // Sin almacenamiento (modo privado): el cambio dura hasta recargar.
+      }
+    });
+  }
+</script>
