@@ -13,7 +13,7 @@ const actual = Astro.url.pathname;
 const esActual = (href: string) => actual === href || actual.startsWith(href);
 ---
 
-<header class="sticky top-0 z-20 border-b border-border bg-bg/80 backdrop-blur-md">
+<header class="sticky top-0 z-20 bg-elevated">
   <Container class="flex h-14 items-center justify-between gap-4">
     <a href="/" class="group flex items-center gap-2 font-semibold tracking-tight">
       <span

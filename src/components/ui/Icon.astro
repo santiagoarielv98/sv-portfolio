@@ -1,0 +1,26 @@
+---
+import { iconos, type NombreIcono, type SetIconos } from './icons';
+
+interface Props {
+  name: NombreIcono;
+  /** Temporal mientras se comparan librerías en /sistema. */
+  set?: SetIconos;
+  class?: string;
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo. */
+  label?: string;
+}
+
+const { name, set = 'phosphor', class: className, label } = Astro.props;
+const { viewBox, contenido } = iconos[set][name];
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={viewBox}
+  fill="currentColor"
+  class:list={['shrink-0', className]}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  set:html={contenido}
+/>

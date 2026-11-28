@@ -36,5 +36,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   try {
     const theme = localStorage.getItem('theme');
     if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    // Temporal: propuesta de sombra elegida en /sistema.
+    const shadow = localStorage.getItem('shadow');
+    if (shadow === 'nitida' || shadow === 'tenida') document.documentElement.dataset.shadow = shadow;
   } catch {}
 </script>

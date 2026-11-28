@@ -6,6 +6,9 @@ import Button from '../components/ui/Button.astro';
 import Badge from '../components/ui/Badge.astro';
 import Card from '../components/ui/Card.astro';
 import Callout from '../components/ui/Callout.astro';
+import Icon from '../components/ui/Icon.astro';
+import { NOMBRES_ICONOS, type SetIconos } from '../components/ui/icons';
+import ShadowSwitcher from '../components/ShadowSwitcher.astro';
 
 const colores = [
   { token: '--bg', uso: 'Fondo de página' },
@@ -48,6 +51,22 @@ const tipos = [
 ];
 
 const radios = ['--radius-sm', '--radius-md', '--radius-lg'];
+
+const elevaciones = [
+  { token: '--shadow-xs', clase: 'shadow-xs', uso: 'Pegado al fondo: inputs, chips destacados.' },
+  { token: '--shadow-sm', clase: 'shadow-sm', uso: 'Tarjetas en reposo (Card).' },
+  { token: '--shadow-md', clase: 'shadow-md', uso: 'Tarjetas destacadas y menús desplegables.' },
+  { token: '--shadow-lg', clase: 'shadow-lg', uso: 'Diálogos y elementos flotantes.' },
+];
+
+const sets: { id: SetIconos; nombre: string; detalle: string }[] = [
+  { id: 'phosphor', nombre: 'Phosphor · Bold', detalle: 'Licencia MIT, sin atribución. SVG por icono.' },
+  {
+    id: 'uicons',
+    nombre: 'Flaticon Uicons · Bold Rounded',
+    detalle: 'Gratis con atribución visible. Extraídos como SVG desde su fuente.',
+  },
+];
 ---
 
 <BaseLayout
@@ -69,7 +88,7 @@ const radios = ['--radius-sm', '--radius-md', '--radius-lg'];
       </h2>
       <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {colores.map(({ token, uso }) => (
-          <li class="overflow-hidden rounded-md bg-elevated shadow-md">
+          <li class="overflow-hidden rounded-md bg-elevated shadow-sm">
             <div class="h-16" style={`background: var(${token})`} />
             <div class="p-3">
               <p class="font-mono text-xs text-fg">{token}</p>
@@ -90,7 +109,7 @@ const radios = ['--radius-sm', '--radius-md', '--radius-lg'];
         <code class="font-mono text-xs">--font-body</code> para texto y{' '}
         <code class="font-mono text-xs">--font-code</code> para etiquetas y código.
       </p>
-      <div class="divide-y divide-border rounded-lg bg-elevated shadow-md">
+      <div class="divide-y divide-border rounded-lg bg-elevated shadow-sm">
         {tipos.map(({ clase, nombre, texto }) => (
           <div class="flex flex-col gap-2 p-5 sm:flex-row sm:items-baseline sm:gap-8">
             <p class="w-40 shrink-0 font-mono text-xs text-subtle">{nombre}</p>
@@ -113,6 +132,59 @@ const radios = ['--radius-sm', '--radius-md', '--radius-lg'];
           </li>
         ))}
       </ul>
+    </section>
+
+    <!-- Elevación -->
+    <section class="mt-16" aria-labelledby="elevacion">
+      <h2 id="elevacion" class="mb-2 text-xl font-semibold">
+        Elevación
+      </h2>
+      <p class="mb-6 text-sm text-muted">
+        Cuatro niveles de sombra. Cuanto más arriba está algo, más grande y difusa es su sombra. En oscuro la
+        sombra casi no se ve: la elevación la marca sobre todo el fondo{' '}
+        <code class="font-mono text-xs">--elevated</code>, más claro.
+      </p>
+      <ShadowSwitcher />
+      <ul class="mt-8 grid grid-cols-2 gap-6 lg:grid-cols-4">
+        {elevaciones.map(({ token, clase, uso }) => (
+          <li>
+            <div class:list={['grid h-28 place-items-center rounded-lg bg-elevated', clase]}>
+              <span class="font-mono text-xs text-fg">{token}</span>
+            </div>
+            <p class="mt-3 text-xs text-muted">{uso}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Iconos -->
+    <section class="mt-16" aria-labelledby="iconos">
+      <h2 id="iconos" class="mb-2 text-xl font-semibold">
+        Iconos · comparación
+      </h2>
+      <p class="mb-6 text-sm text-muted">
+        Temporal: los mismos iconos en las dos librerías candidatas. El sitio usa hoy Phosphor Bold.
+      </p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {sets.map(({ id, nombre, detalle }) => (
+          <Card>
+            <p class="font-semibold text-fg">{nombre}</p>
+            <p class="mt-1 text-xs text-muted">{detalle}</p>
+            <ul class="mt-5 grid grid-cols-4 gap-y-5">
+              {NOMBRES_ICONOS.map((icono) => (
+                <li class="flex flex-col items-center gap-2 text-fg">
+                  <Icon name={icono} set={id} class="size-6" />
+                  <span class="font-mono text-[10px] text-subtle">{icono}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-5 flex items-center gap-3 rounded-md bg-accent-soft px-3 py-2 text-sm text-accent-soft-fg">
+              <Icon name="info" set={id} class="size-5" />
+              <span>Así se ve en un aviso</span>
+            </div>
+          </Card>
+        ))}
+      </div>
     </section>
 
     <!-- Componentes -->

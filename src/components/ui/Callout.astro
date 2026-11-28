@@ -1,8 +1,6 @@
 ---
-import Info from '@lucide/astro/icons/info';
-import Lightbulb from '@lucide/astro/icons/lightbulb';
-import TriangleAlert from '@lucide/astro/icons/triangle-exclamation-point';
-import X from '@lucide/astro/icons/x';
+import Icon from './Icon.astro';
+import type { NombreIcono } from './icons';
 
 type Tone = 'info' | 'tip' | 'warning';
 
@@ -15,17 +13,17 @@ interface Props {
 
 const { tone = 'info', title, dismissible = false } = Astro.props;
 
-const tones = {
-  info: { clases: 'bg-accent-soft text-accent-soft-fg', Icono: Info },
-  tip: { clases: 'bg-secondary-soft text-secondary-soft-fg', Icono: Lightbulb },
-  warning: { clases: 'bg-warning-soft text-warning-soft-fg', Icono: TriangleAlert },
-} as const;
+const tones: Record<Tone, { clases: string; icono: NombreIcono }> = {
+  info: { clases: 'bg-accent-soft text-accent-soft-fg', icono: 'info' },
+  tip: { clases: 'bg-secondary-soft text-secondary-soft-fg', icono: 'consejo' },
+  warning: { clases: 'bg-warning-soft text-warning-soft-fg', icono: 'aviso' },
+};
 
-const { clases, Icono } = tones[tone];
+const { clases, icono } = tones[tone];
 ---
 
 <aside class:list={['flex gap-3 rounded-md px-4 py-3 text-sm', clases]} data-callout>
-  <Icono class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+  <Icon name={icono} class="size-5" />
   <div class="min-w-0 flex-1">
     {title && <p class="mb-0.5 font-semibold">{title}</p>}
     <div class="text-fg/80 [&_a]:underline">
@@ -39,7 +37,7 @@ const { clases, Icono } = tones[tone];
       aria-label="Cerrar aviso"
       data-callout-close
     >
-      <X class="size-4" aria-hidden="true" />
+      <Icon name="cerrar" class="size-4" />
     </button>
   )}
 </aside>

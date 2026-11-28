@@ -1,5 +1,5 @@
 ---
-import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Icon from './ui/Icon.astro';
 import Badge from './ui/Badge.astro';
 import Card from './ui/Card.astro';
 import { ETIQUETA_ESTADO, type Proyecto } from '../lib/proyectos';
@@ -16,7 +16,7 @@ const { titulo, resumen, estado, stack, conceptos } = proyecto.data;
   <Card class="flex h-full flex-col">
     <div class="mb-4 flex items-center justify-between gap-3">
       <Badge tone={estado === 'publicado' ? 'accent' : 'neutral'}>{ETIQUETA_ESTADO[estado]}</Badge>
-      <ArrowRight class="size-4 text-subtle group-hover:text-accent-text" aria-hidden="true" />
+      <Icon name="flecha" class="size-4 text-subtle group-hover:text-accent-text" />
     </div>
     <h3 class="text-lg font-semibold tracking-tight text-fg group-hover:text-accent-text">{titulo}</h3>
     <p class="mt-2 text-sm text-pretty text-muted">{resumen}</p>

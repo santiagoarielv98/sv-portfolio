@@ -1,0 +1,46 @@
+---
+/**
+ * Temporal: compara las 3 propuestas de sombra en toda la web. Se borra al elegir una
+ * (docs/roadmap.md).
+ */
+const propuestas = [
+  { id: 'suave', nombre: 'A · Suave', detalle: 'Difusa y amplia, casi sin borde visible' },
+  { id: 'nitida', nombre: 'B · Nítida', detalle: 'Capas cortas y definidas, como papel' },
+  { id: 'tenida', nombre: 'C · Teñida', detalle: 'Forma de A con el violeta de la marca' },
+];
+---
+
+<div class="rounded-lg bg-surface p-4">
+  <p class="mb-3 font-mono text-xs tracking-widest text-subtle uppercase">
+    Propuestas de sombra · se aplica a toda la web
+  </p>
+  <div class="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Propuesta de sombra">
+    {propuestas.map((p) => (
+      <label class="flex cursor-pointer flex-col rounded-md bg-elevated px-4 py-3 shadow-sm has-checked:bg-accent-soft">
+        <span class="flex items-center gap-2 text-sm font-medium text-fg">
+          <input type="radio" name="shadow" value={p.id} class="accent-(--accent)" />
+          {p.nombre}
+        </span>
+        <span class="mt-1 pl-5 text-xs text-muted">{p.detalle}</span>
+      </label>
+    ))}
+  </div>
+</div>
+
+<script>
+  const raiz = document.documentElement;
+  const actual = raiz.dataset.shadow ?? 'suave';
+
+  for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="shadow"]')) {
+    radio.checked = radio.value === actual;
+    radio.addEventListener('change', () => {
+      if (radio.value === 'suave') delete raiz.dataset.shadow;
+      else raiz.dataset.shadow = radio.value;
+      try {
+        localStorage.setItem('shadow', radio.value);
+      } catch {
+        // Sin almacenamiento: la elección dura hasta recargar.
+      }
+    });
+  }
+</script>

@@ -83,15 +83,43 @@
   --warning-soft-fg: light-dark(var(--amber-600), var(--amber-300));
   --danger: var(--red-500);
 
-  /* ── Elevación: sombras en vez de bordes ─────────────────────────────── */
-  --shadow-color: light-dark(oklch(0.35 0.06 var(--neutral-h) / 0.1), oklch(0 0 0 / 0.45));
-  --shadow-sm: 0 1px 2px var(--shadow-color);
-  --shadow-md: 0 1px 2px var(--shadow-color), 0 6px 20px -4px var(--shadow-color);
+  /*
+   * ── Elevación: sombras en vez de bordes ───────────────────────────────
+   * Tres intensidades de color (a < b < c) y cuatro niveles:
+   *   xs · elementos pegados al fondo (badges destacados, inputs)
+   *   sm · tarjetas en reposo
+   *   md · tarjetas destacadas, menús desplegables
+   *   lg · diálogos y elementos flotantes
+   * En oscuro la sombra apenas se ve: ahí la elevación la da sobre todo --elevated (más claro).
+   * Base = propuesta A «Suave». B y C, abajo (temporal hasta elegir).
+   */
+  --sh-a: light-dark(oklch(0.3 0.03 var(--neutral-h) / 0.05), oklch(0 0 0 / 0.25));
+  --sh-b: light-dark(oklch(0.3 0.03 var(--neutral-h) / 0.08), oklch(0 0 0 / 0.35));
+  --sh-c: light-dark(oklch(0.3 0.03 var(--neutral-h) / 0.12), oklch(0 0 0 / 0.5));
+  --shadow-xs: 0 1px 2px var(--sh-a);
+  --shadow-sm: 0 2px 8px -2px var(--sh-b), 0 1px 2px var(--sh-a);
+  --shadow-md: 0 8px 24px -6px var(--sh-b), 0 2px 6px -2px var(--sh-a);
+  --shadow-lg: 0 24px 48px -12px var(--sh-c), 0 4px 12px -4px var(--sh-a);
 
   /* ── Forma ───────────────────────────────────────────────────────────── */
   --radius-sm: 0.5rem;
   --radius-md: 0.875rem;
   --radius-lg: 1.25rem;
+}
+
+/* Propuesta B · «Nítida»: capas cortas y definidas, como papel apilado. */
+:root[data-shadow='nitida'] {
+  --shadow-xs: 0 1px 1px var(--sh-b);
+  --shadow-sm: 0 1px 2px var(--sh-b), 0 2px 4px var(--sh-a);
+  --shadow-md: 0 1px 3px var(--sh-b), 0 4px 8px var(--sh-a), 0 12px 16px -8px var(--sh-b);
+  --shadow-lg: 0 2px 4px var(--sh-b), 0 8px 16px var(--sh-a), 0 24px 32px -12px var(--sh-c);
+}
+
+/* Propuesta C · «Teñida»: la forma de A, pero la sombra toma el violeta de la marca. */
+:root[data-shadow='tenida'] {
+  --sh-a: light-dark(oklch(0.5 0.15 var(--primary-h) / 0.08), oklch(0.55 0.18 var(--primary-h) / 0.1));
+  --sh-b: light-dark(oklch(0.5 0.15 var(--primary-h) / 0.13), oklch(0.55 0.18 var(--primary-h) / 0.16));
+  --sh-c: light-dark(oklch(0.5 0.15 var(--primary-h) / 0.2), oklch(0.55 0.18 var(--primary-h) / 0.24));
 }
 
 /* El usuario eligió un tema con el conmutador: se fuerza ese color-scheme. */
