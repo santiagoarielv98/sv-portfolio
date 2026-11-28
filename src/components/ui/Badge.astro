@@ -1,0 +1,27 @@
+---
+type Tone = 'neutral' | 'accent' | 'outline' | 'warning';
+
+interface Props {
+  tone?: Tone;
+  class?: string;
+}
+
+const { tone = 'neutral', class: className } = Astro.props;
+
+const tones: Record<Tone, string> = {
+  neutral: 'bg-surface text-muted border border-border',
+  accent: 'bg-accent-soft text-accent-text border border-transparent',
+  outline: 'border border-border-strong text-muted',
+  warning: 'border border-warning/40 text-warning',
+};
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 font-mono text-xs leading-5',
+    tones[tone],
+    className,
+  ]}
+>
+  <slot />
+</span>
