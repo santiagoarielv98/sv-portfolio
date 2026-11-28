@@ -1,22 +1,51 @@
 ---
-type Tone = 'info' | 'warning';
+import Info from '@lucide/astro/icons/info';
+import Lightbulb from '@lucide/astro/icons/lightbulb';
+import TriangleAlert from '@lucide/astro/icons/triangle-exclamation-point';
+import X from '@lucide/astro/icons/x';
+
+type Tone = 'info' | 'tip' | 'warning';
 
 interface Props {
   tone?: Tone;
   title?: string;
+  /** Muestra un botón para cerrarlo. Se oculta solo en esta visita (no se recuerda). */
+  dismissible?: boolean;
 }
 
-const { tone = 'info', title } = Astro.props;
+const { tone = 'info', title, dismissible = false } = Astro.props;
 
-const tones: Record<Tone, string> = {
-  info: 'border-l-accent bg-accent-soft',
-  warning: 'border-l-warning bg-surface',
-};
+const tones = {
+  info: { clases: 'bg-accent-soft text-accent-soft-fg', Icono: Info },
+  tip: { clases: 'bg-secondary-soft text-secondary-soft-fg', Icono: Lightbulb },
+  warning: { clases: 'bg-warning-soft text-warning-soft-fg', Icono: TriangleAlert },
+} as const;
+
+const { clases, Icono } = tones[tone];
 ---
 
-<aside class:list={['rounded-r-md border-l-[3px] px-4 py-3 text-sm', tones[tone]]}>
-  {title && <p class="mb-1 font-semibold text-fg">{title}</p>}
-  <div class="text-muted [&_a]:text-accent-text [&_a]:underline">
-    <slot />
+<aside class:list={['flex gap-3 rounded-md px-4 py-3 text-sm', clases]} data-callout>
+  <Icono class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+  <div class="min-w-0 flex-1">
+    {title && <p class="mb-0.5 font-semibold">{title}</p>}
+    <div class="text-fg/80 [&_a]:underline">
+      <slot />
+    </div>
   </div>
+  {dismissible && (
+    <button
+      type="button"
+      class="-mt-0.5 -mr-1 grid size-6 shrink-0 place-items-center rounded-sm hover:bg-fg/10"
+      aria-label="Cerrar aviso"
+      data-callout-close
+    >
+      <X class="size-4" aria-hidden="true" />
+    </button>
+  )}
 </aside>
+
+<script>
+  for (const boton of document.querySelectorAll<HTMLButtonElement>('[data-callout-close]')) {
+    boton.addEventListener('click', () => boton.closest('[data-callout]')?.remove());
+  }
+</script>

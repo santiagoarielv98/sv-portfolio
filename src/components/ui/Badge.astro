@@ -1,5 +1,5 @@
 ---
-type Tone = 'neutral' | 'accent' | 'outline' | 'warning';
+type Tone = 'neutral' | 'accent' | 'secondary' | 'warning';
 
 interface Props {
   tone?: Tone;
@@ -9,10 +9,10 @@ interface Props {
 const { tone = 'neutral', class: className } = Astro.props;
 
 const tones: Record<Tone, string> = {
-  neutral: 'bg-surface text-muted border border-border',
-  accent: 'bg-accent-soft text-accent-text border border-transparent',
-  outline: 'border border-border-strong text-muted',
-  warning: 'border border-warning/40 text-warning',
+  neutral: 'bg-surface text-muted',
+  accent: 'bg-accent-soft text-accent-soft-fg',
+  secondary: 'bg-secondary-soft text-secondary-soft-fg',
+  warning: 'bg-warning-soft text-warning-soft-fg',
 };
 ---
 

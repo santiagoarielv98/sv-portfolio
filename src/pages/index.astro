@@ -37,7 +37,6 @@ const principios = [
     <Container class="relative py-20 sm:py-28">
       <p class="mb-5 flex items-center gap-2 font-mono text-xs text-muted">
         <span class="relative flex size-2">
-          <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden"></span>
           <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
         </span>
         {perfil.rol} · {perfil.ubicacion}
@@ -72,7 +71,7 @@ const principios = [
         ))}
       </div>
 
-      <div class="mt-10 rounded-lg border border-dashed border-border-strong p-6">
+      <div class="mt-10 rounded-lg bg-surface p-6">
         <p class="mb-4 font-mono text-xs tracking-widest text-subtle uppercase">
           En el laboratorio · próximamente
         </p>
@@ -90,7 +89,7 @@ const principios = [
   </section>
 
   <!-- Cómo trabajo -->
-  <section class="border-y border-border bg-surface py-20">
+  <section class="bg-surface py-20">
     <Container>
       <SectionHeading eyebrow="Cómo trabajo" title="Tres reglas que sigo en todos mis proyectos" />
       <ol class="grid gap-8 sm:grid-cols-3">

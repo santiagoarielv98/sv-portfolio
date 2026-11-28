@@ -29,7 +29,7 @@ const { Content } = await render(proyecto);
 
     <header class="mt-6 max-w-3xl">
       <div class="mb-4 flex flex-wrap items-center gap-2">
-        <Badge tone={estado === 'publicado' ? 'accent' : 'outline'}>{ETIQUETA_ESTADO[estado]}</Badge>
+        <Badge tone={estado === 'publicado' ? 'accent' : 'neutral'}>{ETIQUETA_ESTADO[estado]}</Badge>
         <span class="font-mono text-xs text-subtle">{formatearFecha(fecha)}</span>
       </div>
       <h1 class="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{titulo}</h1>
@@ -60,7 +60,7 @@ const { Content } = await render(proyecto);
           <ul class="flex flex-wrap gap-1.5">
             {conceptos.map((c) => (
               <li>
-                <Badge tone="accent">{c}</Badge>
+                <Badge tone="secondary">{c}</Badge>
               </li>
             ))}
           </ul>

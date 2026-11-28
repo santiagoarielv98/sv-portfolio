@@ -24,7 +24,7 @@ const {
 
 const variants: Record<Variant, string> = {
   primary: 'bg-accent text-accent-fg hover:bg-accent-hover',
-  secondary: 'border border-border-strong bg-elevated text-fg hover:bg-surface',
+  secondary: 'bg-secondary-soft text-secondary-soft-fg hover:brightness-95',
   ghost: 'text-fg hover:bg-surface',
 };
 
@@ -35,7 +35,6 @@ const sizes: Record<Size, string> = {
 
 const classes = [
   'inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap',
-  'transition-colors duration-(--duration-fast)',
   'disabled:pointer-events-none disabled:opacity-50',
   variants[variant],
   sizes[size],

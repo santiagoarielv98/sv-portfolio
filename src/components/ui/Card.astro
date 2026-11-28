@@ -1,20 +1,11 @@
 ---
 interface Props {
-  /** Con `interactive`, la tarjeta reacciona al hover (para tarjetas que son enlaces). */
-  interactive?: boolean;
   class?: string;
 }
 
-const { interactive = false, class: className } = Astro.props;
+const { class: className } = Astro.props;
 ---
 
-<div
-  class:list={[
-    'rounded-lg border border-border bg-elevated p-6',
-    interactive &&
-      'transition-[border-color,transform] duration-(--duration-base) ease-(--ease-out) hover:-translate-y-0.5 hover:border-border-strong',
-    className,
-  ]}
->
+<div class:list={['rounded-lg bg-elevated p-6 shadow-md', className]}>
   <slot />
 </div>

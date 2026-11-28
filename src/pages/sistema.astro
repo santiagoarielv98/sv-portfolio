@@ -6,7 +6,6 @@ import Button from '../components/ui/Button.astro';
 import Badge from '../components/ui/Badge.astro';
 import Card from '../components/ui/Card.astro';
 import Callout from '../components/ui/Callout.astro';
-import BrandSwitcher from '../components/BrandSwitcher.astro';
 
 const colores = [
   { token: '--bg', uso: 'Fondo de página' },
@@ -15,12 +14,12 @@ const colores = [
   { token: '--fg', uso: 'Texto principal' },
   { token: '--muted', uso: 'Texto secundario' },
   { token: '--subtle', uso: 'Texto terciario y etiquetas' },
-  { token: '--border', uso: 'Bordes por defecto' },
-  { token: '--border-strong', uso: 'Bordes con más presencia' },
+  { token: '--border', uso: 'Separadores (cabecera, pie)' },
+  { token: '--secondary-soft', uso: 'Fondos secundarios' },
   { token: '--accent', uso: 'Acción principal' },
   { token: '--accent-text', uso: 'Texto y enlaces de acento' },
   { token: '--accent-soft', uso: 'Fondos de acento' },
-  { token: '--warning', uso: 'Avisos' },
+  { token: '--warning-soft', uso: 'Fondos de aviso' },
 ];
 
 const tipos = [
@@ -58,12 +57,10 @@ const radios = ['--radius-sm', '--radius-md', '--radius-lg'];
   <Container class="py-16 sm:py-20">
     <SectionHeading
       as="h1"
-      eyebrow="Sistema de diseño · v0.1"
+      eyebrow="Sistema de diseño · v0.2"
       title="Las piezas de esta web"
       description="Tokens en dos niveles (primitivos y semánticos), tema claro y oscuro con light-dark() y componentes que solo usan tokens semánticos. Cambia el tema arriba a la derecha para ver cómo responde todo."
     />
-
-    <BrandSwitcher />
 
     <!-- Color -->
     <section class="mt-16" aria-labelledby="color">
@@ -72,8 +69,8 @@ const radios = ['--radius-sm', '--radius-md', '--radius-lg'];
       </h2>
       <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {colores.map(({ token, uso }) => (
-          <li class="overflow-hidden rounded-md border border-border bg-elevated">
-            <div class="h-16 border-b border-border" style={`background: var(${token})`} />
+          <li class="overflow-hidden rounded-md bg-elevated shadow-md">
+            <div class="h-16" style={`background: var(${token})`} />
             <div class="p-3">
               <p class="font-mono text-xs text-fg">{token}</p>
               <p class="mt-0.5 text-xs text-muted">{uso}</p>
@@ -93,7 +90,7 @@ const radios = ['--radius-sm', '--radius-md', '--radius-lg'];
         <code class="font-mono text-xs">--font-body</code> para texto y{' '}
         <code class="font-mono text-xs">--font-code</code> para etiquetas y código.
       </p>
-      <div class="divide-y divide-border rounded-lg border border-border">
+      <div class="divide-y divide-border rounded-lg bg-elevated shadow-md">
         {tipos.map(({ clase, nombre, texto }) => (
           <div class="flex flex-col gap-2 p-5 sm:flex-row sm:items-baseline sm:gap-8">
             <p class="w-40 shrink-0 font-mono text-xs text-subtle">{nombre}</p>
@@ -111,10 +108,7 @@ const radios = ['--radius-sm', '--radius-md', '--radius-lg'];
       <ul class="flex flex-wrap gap-6">
         {radios.map((token) => (
           <li class="text-center">
-            <div
-              class="size-20 border-2 border-accent bg-accent-soft"
-              style={`border-radius: var(${token})`}
-            />
+            <div class="size-20 bg-accent-soft" style={`border-radius: var(${token})`} />
             <p class="mt-2 font-mono text-xs text-muted">{token}</p>
           </li>
         ))}
@@ -147,32 +141,44 @@ const radios = ['--radius-sm', '--radius-md', '--radius-lg'];
         <Card class="flex flex-wrap items-center gap-2">
           <Badge>neutral</Badge>
           <Badge tone="accent">accent</Badge>
-          <Badge tone="outline">outline</Badge>
+          <Badge tone="secondary">secondary</Badge>
           <Badge tone="warning">warning</Badge>
         </Card>
-        <p class="mt-2 text-sm text-muted">Para estados y etiquetas cortas, nunca como botón.</p>
+        <p class="mt-2 text-sm text-muted">
+          Para estados y etiquetas cortas, nunca como botón. Primario para lo importante, secundario para
+          acompañar.
+        </p>
       </div>
 
       <div>
         <h3 class="mb-3 font-mono text-sm text-muted">Callout</h3>
         <div class="space-y-3">
           <Callout title="Información">Un dato que el lector no debería saltarse.</Callout>
-          <Callout tone="warning" title="Aviso">
+          <Callout tone="tip" title="Consejo" dismissible>
+            Algo útil pero opcional. Este se puede cerrar.
+          </Callout>
+          <Callout tone="warning" title="Aviso" dismissible>
             Algo que puede salir mal si no se tiene en cuenta.
           </Callout>
         </div>
+        <p class="mt-2 text-sm text-muted">
+          Fondo de color e icono en vez de borde. <code class="font-mono text-xs">dismissible</code> añade el
+          botón de cerrar.
+        </p>
       </div>
 
       <div>
         <h3 class="mb-3 font-mono text-sm text-muted">Card</h3>
         <div class="grid gap-4 sm:grid-cols-2">
           <Card>
-            <p class="font-semibold">Estática</p>
-            <p class="mt-1 text-sm text-muted">Agrupa contenido relacionado.</p>
+            <p class="font-semibold">Elevación con sombra</p>
+            <p class="mt-1 text-sm text-muted">Sin borde: la sombra separa la tarjeta del fondo.</p>
           </Card>
-          <Card interactive>
-            <p class="font-semibold">Interactiva</p>
-            <p class="mt-1 text-sm text-muted">Para tarjetas que son enlaces: pasa el cursor.</p>
+          <Card>
+            <p class="font-semibold">Sin animación</p>
+            <p class="mt-1 text-sm text-muted">
+              Las tarjetas no reaccionan al hover; el enlace sí cambia de color.
+            </p>
           </Card>
         </div>
       </div>

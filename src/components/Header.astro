@@ -29,7 +29,7 @@ const esActual = (href: string) => actual === href || actual.startsWith(href);
         <a
           href={href}
           aria-current={esActual(href) ? 'page' : undefined}
-          class="rounded-md px-2.5 py-1.5 text-sm text-muted transition-colors hover:text-fg aria-[current=page]:text-fg"
+          class="rounded-md px-2.5 py-1.5 text-sm text-muted hover:text-fg aria-[current=page]:text-fg"
         >
           {texto}
         </a>

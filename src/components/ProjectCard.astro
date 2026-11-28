@@ -1,4 +1,5 @@
 ---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
 import Badge from './ui/Badge.astro';
 import Card from './ui/Card.astro';
 import { ETIQUETA_ESTADO, type Proyecto } from '../lib/proyectos';
@@ -12,20 +13,20 @@ const { titulo, resumen, estado, stack, conceptos } = proyecto.data;
 ---
 
 <a href={`/proyectos/${proyecto.id}/`} class="group block rounded-lg">
-  <Card interactive class="flex h-full flex-col">
+  <Card class="flex h-full flex-col">
     <div class="mb-4 flex items-center justify-between gap-3">
-      <Badge tone={estado === 'publicado' ? 'accent' : 'outline'}>{ETIQUETA_ESTADO[estado]}</Badge>
-      <span
-        class="text-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-accent-text"
-        aria-hidden="true"
-      >
-        →
-      </span>
+      <Badge tone={estado === 'publicado' ? 'accent' : 'neutral'}>{ETIQUETA_ESTADO[estado]}</Badge>
+      <ArrowRight class="size-4 text-subtle group-hover:text-accent-text" aria-hidden="true" />
     </div>
-    <h3 class="text-lg font-semibold tracking-tight text-fg">{titulo}</h3>
+    <h3 class="text-lg font-semibold tracking-tight text-fg group-hover:text-accent-text">{titulo}</h3>
     <p class="mt-2 text-sm text-pretty text-muted">{resumen}</p>
     <ul class="mt-5 flex flex-wrap gap-1.5 pt-1" aria-label="Conceptos y stack">
-      {[...conceptos, ...stack].slice(0, 6).map((item) => (
+      {conceptos.slice(0, 3).map((item) => (
+        <li>
+          <Badge tone="secondary">{item}</Badge>
+        </li>
+      ))}
+      {stack.slice(0, 3).map((item) => (
         <li>
           <Badge>{item}</Badge>
         </li>
