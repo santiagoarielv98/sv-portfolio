@@ -1,0 +1,50 @@
+# santiagoarielv · portfolio + sistema de diseño
+
+Mi portfolio público (Astro) y el sistema de diseño que lo sostiene. Las reglas comunes viven en
+`../CLAUDE.md` y `../docs/principios.md`; aquí solo lo propio de este repo.
+
+## Estructura
+
+```
+src/
+├── styles/tokens.css      tokens: primitivos → semánticos, temas con light-dark()
+├── styles/global.css      puente tokens → Tailwind 4 (@theme inline) + estilos .prose
+├── components/ui/         sistema de diseño: Button, Badge, Card, Callout, Container, SectionHeading
+├── components/            piezas del sitio: Header, Footer, ThemeToggle, ProjectCard, BaseHead
+├── layouts/               BaseLayout
+├── content/proyectos/     casos de estudio en MDX (schema en src/content.config.ts)
+├── data/                  perfil.ts (datos personales) · laboratorio.ts (proyectos planificados)
+├── lib/                   helpers de contenido
+└── pages/                 inicio · proyectos · proyectos/[id] · sistema · sobre-mi · 404
+docs/
+├── adr/                   decisiones de este repo
+└── roadmap.md             iteraciones y preguntas pendientes
+```
+
+## Comandos
+
+```
+pnpm dev            # http://localhost:4321
+pnpm check          # el gate: astro check + prettier --check + build
+pnpm format         # prettier --write .
+```
+
+## Reglas de este repo
+
+- **Los componentes solo usan tokens semánticos** (`bg-bg`, `text-muted`, `bg-accent`…), nunca
+  colores de Tailwind (`bg-zinc-900`) ni valores sueltos. Si falta un token, se añade en
+  `tokens.css` y se muestra en `/sistema`.
+- **Todo componente nuevo de `ui/` aparece en `/sistema`** con sus variantes y cuándo usarlo.
+- **Claro y oscuro siempre**: revisar los dos antes de dar algo por terminado.
+- **Cero JavaScript por defecto.** React solo como isla y solo si hay interactividad real (ADR 0002).
+- **Nada inventado en el contenido**: ni métricas, ni experiencia, ni logros. Lo que falte, a
+  `docs/roadmap.md` como pregunta.
+- Textos de la web en español.
+- TypeScript fijado a la versión 6: `astro check` todavía no soporta TypeScript 7.
+
+## Errores típicos
+
+- Olvidar el espacio entre texto y una expresión `{…}` tras formatear con Prettier: revisar en
+  el navegador.
+- Clases de Tailwind construidas dinámicamente (`bg-${color}`): Tailwind no las detecta. Usar
+  mapas de clases completas, como en `Button.astro`.
