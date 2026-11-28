@@ -23,9 +23,10 @@
 - [ ] **Experiencia**: datos de cada puesto (empresa, rol, fechas, qué hiciste y qué se puede
       contar públicamente).
 - [ ] **Titular y bio**: el texto de inicio y de «Sobre mí» es un borrador. ¿Te representa?
-- [ ] **Sombras**: ¿A Suave, B Nítida o C Teñida? (selector en `/sistema` → Elevación)
-- [ ] **Iconos**: ¿Phosphor Bold o Flaticon Uicons? (comparación en `/sistema`; Flaticon exige
-      crédito en el pie)
+- [ ] **Sombras**: B Nítida es la base; ¿se queda, o D Relieve / E Sólida? (selector en
+      `/sistema` → Elevación)
+- [ ] **Iconos**: ¿Phosphor Bold, Uicons Bold al 88 % o Uicons Regular? (comparación en
+      `/sistema`; Flaticon exige crédito en el pie)
 - [ ] **Foto o avatar**: ¿sí o no?
 - [ ] **Contacto**: ¿solo LinkedIn y GitHub, o también email?
 
