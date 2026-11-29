@@ -30,7 +30,7 @@ al 88 % de su caja, con un grosor entre Bold y Regular, que Uicons no ofrece.
 
 - Positivas: ~15 KB de datos para todos los iconos, sin peticiones extra; el peso se ajusta
   cambiando un número.
-- Negativas: añadir un icono exige volver a extraerlo de la fuente (script en la sesión de
-  creación; documentar como script del repo si se añaden a menudo). Hay que mantener el crédito.
+- Negativas: añadir un icono exige volver a extraerlo de la fuente (`scripts/extract-uicons.py`).
+  Hay que mantener el crédito.
 - Cuándo revisarla: si se necesitan muchos iconos nuevos o se quiere quitar la atribución
   (licencia Premium o cambio a una librería MIT).
