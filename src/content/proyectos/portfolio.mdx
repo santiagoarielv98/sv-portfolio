@@ -1,18 +1,14 @@
 ---
 titulo: Portfolio y sistema de diseño
 resumen: Esta web y el sistema de diseño que la sostiene. Tokens con tema claro y oscuro, componentes accesibles y casos de estudio tipados, sin JavaScript que no haga falta.
-estado: en-curso
+estado: publicado
 fecha: 2026-11-28
 stack: [Astro, TypeScript, Tailwind CSS, MDX]
 conceptos: [design tokens, accesibilidad, temas, contenido tipado]
+repo: https://github.com/santiagoarielv98/sv-portfolio
+demo: https://santiagoarielv.pages.dev
 destacado: true
 ---
-
-import Callout from '../../components/ui/Callout.astro';
-
-<Callout title="Versión 1">
-  Terminada y en revisión antes de publicarla. El caso de estudio refleja el estado actual.
-</Callout>
 
 ## El problema
 
@@ -74,7 +70,7 @@ era código que mantener; lo sustituí por astro-icon, que además optimiza y re
 
 ## Cómo sé que funciona
 
-- Cada push pasa en CI tipos (`astro check`), formato y build.
+- Cada push pasa en CI tipos (`astro check`), formato y build, y Cloudflare Pages lo despliega.
 - axe: 0 infracciones WCAG 2.2 AA en las seis páginas, en claro y en oscuro.
 - Navegación completa con teclado y foco visible.
 - Pendiente: Lighthouse y prueba con lector de pantalla.

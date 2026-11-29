@@ -7,8 +7,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  // URL pública actual; cambiar cuando haya dominio propio (docs/roadmap.md).
-  site: 'https://santiagoarielv98.vercel.app',
+  // URL pública (Cloudflare Pages, ADR 0004). Cambiar si se conecta un dominio propio.
+  site: 'https://santiagoarielv.pages.dev',
   // astro-icon: los SVG de src/icons/ se usan como <Icon name="archivo" /> (ADR 0006).
   integrations: [mdx(), sitemap(), icon()],
   markdown: {
