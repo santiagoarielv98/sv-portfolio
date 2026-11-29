@@ -1,16 +1,19 @@
 ---
+import { cn } from '../../lib/cn';
+
 interface Props {
   eyebrow?: string;
   title: string;
   description?: string;
   /** Nivel del título; por defecto h2 (h1 solo una vez por página). */
   as?: 'h1' | 'h2';
+  class?: string;
 }
 
-const { eyebrow, title, description, as: Heading = 'h2' } = Astro.props;
+const { eyebrow, title, description, as: Heading = 'h2', class: className } = Astro.props;
 ---
 
-<header class="mb-8 max-w-2xl">
+<header class={cn('mb-8 max-w-2xl', className)}>
   {eyebrow && <p class="mb-2 font-mono text-xs tracking-widest text-accent-text uppercase">{eyebrow}</p>}
   <Heading
     class:list={[

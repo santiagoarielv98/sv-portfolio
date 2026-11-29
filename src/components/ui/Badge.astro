@@ -1,28 +1,29 @@
 ---
-export type Tone = 'accent' | 'secondary' | 'success' | 'warning' | 'danger';
+import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from '../../lib/cn';
 
-interface Props {
-  tone?: Tone;
+const badge = cva('inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 font-mono text-xs leading-5', {
+  variants: {
+    tone: {
+      accent: 'bg-accent-soft text-accent-soft-fg',
+      secondary: 'bg-secondary-soft text-secondary-soft-fg',
+      success: 'bg-success-soft text-success-soft-fg',
+      warning: 'bg-warning-soft text-warning-soft-fg',
+      danger: 'bg-danger-soft text-danger-soft-fg',
+    },
+  },
+  defaultVariants: { tone: 'accent' },
+});
+
+export type Tone = NonNullable<VariantProps<typeof badge>['tone']>;
+
+interface Props extends VariantProps<typeof badge> {
   class?: string;
 }
 
-const { tone = 'accent', class: className } = Astro.props;
-
-const tones: Record<Tone, string> = {
-  accent: 'bg-accent-soft text-accent-soft-fg',
-  secondary: 'bg-secondary-soft text-secondary-soft-fg',
-  success: 'bg-success-soft text-success-soft-fg',
-  warning: 'bg-warning-soft text-warning-soft-fg',
-  danger: 'bg-danger-soft text-danger-soft-fg',
-};
+const { tone, class: className } = Astro.props;
 ---
 
-<span
-  class:list={[
-    'inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 font-mono text-xs leading-5',
-    tones[tone],
-    className,
-  ]}
->
+<span class={cn(badge({ tone }), className)}>
   <slot />
 </span>

@@ -1,32 +1,43 @@
 ---
+import { cva, type VariantProps } from 'class-variance-authority';
 import Icon from './Icon.astro';
-import type { NombreIcono } from './icons';
+import type { NombreIcono } from './icon-names';
 
-type Tone = 'info' | 'tip' | 'success' | 'warning' | 'error';
+const callout = cva('flex gap-3 rounded-md px-4 py-3 text-sm', {
+  variants: {
+    tone: {
+      info: 'bg-accent-soft text-accent-soft-fg',
+      tip: 'bg-secondary-soft text-secondary-soft-fg',
+      success: 'bg-success-soft text-success-soft-fg',
+      warning: 'bg-warning-soft text-warning-soft-fg',
+      error: 'bg-danger-soft text-danger-soft-fg',
+    },
+  },
+  defaultVariants: { tone: 'info' },
+});
 
-interface Props {
-  tone?: Tone;
+type Tone = NonNullable<VariantProps<typeof callout>['tone']>;
+
+/** El icono acompaña al tono: el tipo de aviso se reconoce antes de leerlo. */
+const ICONOS: Record<Tone, NombreIcono> = {
+  info: 'info',
+  tip: 'consejo',
+  success: 'exito',
+  warning: 'aviso',
+  error: 'error',
+};
+
+interface Props extends VariantProps<typeof callout> {
   title?: string;
   /** Muestra un botón para cerrarlo. Se oculta solo en esta visita (no se recuerda). */
   dismissible?: boolean;
 }
 
-const { tone = 'info', title, dismissible = false } = Astro.props;
-
-/** El icono es opcional: el éxito no lleva hasta tener un icono de check (docs/roadmap.md). */
-const tones: Record<Tone, { clases: string; icono?: NombreIcono }> = {
-  info: { clases: 'bg-accent-soft text-accent-soft-fg', icono: 'info' },
-  tip: { clases: 'bg-secondary-soft text-secondary-soft-fg', icono: 'consejo' },
-  success: { clases: 'bg-success-soft text-success-soft-fg' },
-  warning: { clases: 'bg-warning-soft text-warning-soft-fg', icono: 'aviso' },
-  error: { clases: 'bg-danger-soft text-danger-soft-fg', icono: 'error' },
-};
-
-const { clases, icono } = tones[tone];
+const { tone, title, dismissible = false } = Astro.props;
 ---
 
-<aside class:list={['flex gap-3 rounded-md px-4 py-3 text-sm', clases]} data-callout>
-  {icono && <Icon name={icono} class="size-5" />}
+<aside class={callout({ tone })} data-callout>
+  <Icon name={ICONOS[tone ?? 'info']} />
   <div class="min-w-0 flex-1">
     {title && <p class="mb-0.5 font-semibold">{title}</p>}
     <div class="text-fg/80 [&_a]:underline">
@@ -36,11 +47,11 @@ const { clases, icono } = tones[tone];
   {dismissible && (
     <button
       type="button"
-      class="-mt-0.5 -mr-1 grid size-6 shrink-0 place-items-center rounded-sm hover:bg-fg/10"
+      class="-my-1 -mr-1 grid size-7 shrink-0 place-items-center rounded-sm hover:bg-fg/10"
       aria-label="Cerrar aviso"
       data-callout-close
     >
-      <Icon name="cerrar" class="size-4" />
+      <Icon name="cerrar" />
     </button>
   )}
 </aside>

@@ -1,13 +1,22 @@
 ---
-interface Props {
-  /** `none` para contenidos a sangre (imagen arriba, cabecera y pie con su propio relleno). */
-  padding?: 'md' | 'none';
+import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from '../../lib/cn';
+
+const card = cva('overflow-hidden rounded-lg bg-elevated shadow-sm', {
+  variants: {
+    /** `none` para contenido a sangre, como una imagen que ocupa todo el ancho. */
+    padding: { md: 'p-6', none: '' },
+  },
+  defaultVariants: { padding: 'md' },
+});
+
+interface Props extends VariantProps<typeof card> {
   class?: string;
 }
 
-const { padding = 'md', class: className } = Astro.props;
+const { padding, class: className } = Astro.props;
 ---
 
-<div class:list={['overflow-hidden rounded-lg bg-elevated shadow-sm', padding === 'md' && 'p-6', className]}>
+<div class={cn(card({ padding }), className)}>
   <slot />
 </div>

@@ -1,11 +1,30 @@
 ---
-type Variant = 'primary' | 'secondary' | 'ghost';
-type Size = 'sm' | 'md';
+import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from '../../lib/cn';
 
-interface Props {
+const button = cva(
+  [
+    'inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap',
+    'disabled:pointer-events-none disabled:opacity-50',
+  ],
+  {
+    variants: {
+      variant: {
+        primary: 'bg-accent text-accent-fg hover:bg-accent-hover',
+        secondary: 'bg-secondary-soft text-secondary-soft-fg hover:brightness-95',
+        ghost: 'text-fg hover:bg-surface',
+      },
+      size: {
+        sm: 'h-8 px-3 text-sm',
+        md: 'h-10 px-4 text-sm',
+      },
+    },
+    defaultVariants: { variant: 'primary', size: 'md' },
+  },
+);
+
+interface Props extends VariantProps<typeof button> {
   href?: string;
-  variant?: Variant;
-  size?: Size;
   external?: boolean;
   type?: 'button' | 'submit';
   disabled?: boolean;
@@ -14,45 +33,27 @@ interface Props {
 
 const {
   href,
-  variant = 'primary',
-  size = 'md',
+  variant,
+  size,
   external = false,
   type = 'button',
   disabled = false,
   class: className,
 } = Astro.props;
-
-const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-accent-fg hover:bg-accent-hover',
-  secondary: 'bg-secondary-soft text-secondary-soft-fg hover:brightness-95',
-  ghost: 'text-fg hover:bg-surface',
-};
-
-const sizes: Record<Size, string> = {
-  sm: 'h-8 px-3 text-sm',
-  md: 'h-10 px-4 text-sm',
-};
-
-const classes = [
-  'inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap',
-  'disabled:pointer-events-none disabled:opacity-50',
-  variants[variant],
-  sizes[size],
-  className,
-];
+const clases = cn(button({ variant, size }), className);
 ---
 
 {href ? (
   <a
     href={href}
-    class:list={classes}
+    class={clases}
     target={external ? '_blank' : undefined}
     rel={external ? 'noopener noreferrer' : undefined}
   >
     <slot />
   </a>
 ) : (
-  <button type={type} class:list={classes} disabled={disabled}>
+  <button type={type} class={clases} disabled={disabled}>
     <slot />
   </button>
 )}
