@@ -18,7 +18,7 @@ const { titulo, resumen, estado, stack, conceptos } = proyecto.data;
   <Card class="flex h-full flex-col">
     <div class="mb-4 flex items-center justify-between gap-3">
       <Badge tone={TONO_ESTADO[estado]}>{ETIQUETA_ESTADO[estado]}</Badge>
-      <Icon name="flecha" class="size-4 text-subtle group-hover:text-accent-text" />
+      <Icon name="flecha" class="text-subtle group-hover:text-accent-text" />
     </div>
     <Titulo class="text-lg font-semibold tracking-tight text-fg group-hover:text-accent-text">
       {titulo}

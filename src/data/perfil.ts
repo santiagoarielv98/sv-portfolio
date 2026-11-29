@@ -7,8 +7,10 @@ export const perfil = {
   nombreCorto: 'Santiago',
   rol: 'Desarrollador Full Stack',
   ubicacion: 'Buenos Aires, Argentina',
-  // Borrador: revisar el tono y el contenido.
-  titular: 'Construyo aplicaciones web de punta a punta y aprendo en público a llevarlas a la nube.',
+  // Pendiente de revisión por Santiago (docs/roadmap.md).
+  titular: 'Construyo aplicaciones web completas con TypeScript, de la interfaz a la base de datos.',
+  bajada:
+    'Me importa el software que se mantiene: arquitectura clara, tipos estrictos y decisiones documentadas. Ahora amplío hacia DevOps y cloud.',
   enlaces: {
     github: 'https://github.com/santiagoarielv98',
     linkedin: 'https://www.linkedin.com/in/santiagoarielv/',
@@ -17,7 +19,7 @@ export const perfil = {
     frontend: ['TypeScript', 'React', 'Next.js', 'Astro', 'Tailwind CSS'],
     backend: ['Node.js', 'NestJS', 'Hono', 'Laravel'],
     datos: ['PostgreSQL', 'MySQL', 'MongoDB'],
-    // Lo que estoy aprendiendo ahora (ver proyectos/docs/ideas/proyectos.md).
+    // Lo que estoy profundizando ahora (ver proyectos/docs/ideas/proyectos.md).
     aprendiendo: ['Docker', 'AWS', 'Terraform', 'Colas y eventos', 'Observabilidad'],
   },
 } as const;

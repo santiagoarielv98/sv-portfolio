@@ -4,6 +4,7 @@ import Container from '../components/ui/Container.astro';
 import Button from '../components/ui/Button.astro';
 import Badge from '../components/ui/Badge.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
+import PageHero from '../components/PageHero.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { perfil } from '../data/perfil';
 import { laboratorio } from '../data/laboratorio';
@@ -13,57 +14,56 @@ const proyectos = await getProyectos();
 
 const principios = [
   {
-    titulo: 'Entender antes que terminar',
-    texto: 'Uso IA a diario, pero no publico nada que no pueda explicar línea a línea.',
+    titulo: 'Código que se puede explicar',
+    texto:
+      'Uso IA para ir más rápido y reviso cada cambio. Nada llega a producción sin que pueda defenderlo.',
   },
   {
-    titulo: 'Publicado antes que perfecto',
-    texto: 'Versiones pequeñas en producción, mejoradas en público.',
+    titulo: 'Entregas pequeñas y frecuentes',
+    texto: 'Versiones pequeñas en producción, mejoradas en cada iteración.',
   },
   {
-    titulo: 'Decisiones por escrito',
-    texto: 'Cada elección importante queda en un ADR con sus alternativas.',
+    titulo: 'Decisiones documentadas',
+    texto: 'Cada elección importante queda registrada con sus alternativas y su porqué.',
   },
 ];
+
+const stack = [
+  { titulo: 'Frontend', items: perfil.stack.frontend, tono: 'secondary' },
+  { titulo: 'Backend', items: perfil.stack.backend, tono: 'secondary' },
+  { titulo: 'Datos', items: perfil.stack.datos, tono: 'secondary' },
+  { titulo: 'Ahora profundizando en', items: perfil.stack.aprendiendo, tono: 'accent' },
+] as const;
 ---
 
 <BaseLayout>
-  <!-- Hero -->
-  <section class="relative overflow-hidden">
-    <div
-      class="pointer-events-none absolute inset-0 [background-image:linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_top_left,black_20%,transparent_70%)] opacity-60"
-      aria-hidden="true"
-    ></div>
-    <Container class="relative py-20 sm:py-28">
-      <p class="mb-5 flex items-center gap-2 font-mono text-xs text-muted">
-        <span class="relative flex size-2">
-          <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
-        </span>
-        {perfil.rol} · {perfil.ubicacion}
-      </p>
-      <h1 class="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-        <span class="block">Hola, soy {perfil.nombreCorto}.</span>
-        <span class="text-muted">{perfil.titular}</span>
-      </h1>
-      <div class="mt-10 flex flex-wrap gap-3">
-        <Button href="/proyectos/">Ver proyectos</Button>
-        <Button href={perfil.enlaces.github} variant="secondary" external>
-          GitHub
-        </Button>
-        <Button href={perfil.enlaces.linkedin} variant="ghost" external>
-          LinkedIn
-        </Button>
-      </div>
-    </Container>
-  </section>
+  <PageHero size="lg">
+    <p class="mb-5 flex items-center gap-2 font-mono text-xs text-muted">
+      <span class="inline-flex size-2 rounded-full bg-accent" aria-hidden="true"></span>
+      {perfil.rol} · {perfil.ubicacion}
+    </p>
+    <h1 class="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+      <span class="block">Hola, soy {perfil.nombreCorto}.</span>
+      <span class="text-muted">{perfil.titular}</span>
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg text-pretty text-muted">{perfil.bajada}</p>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <Button href="/proyectos/">Ver proyectos</Button>
+      <Button href={perfil.enlaces.linkedin} variant="secondary" external>
+        LinkedIn
+      </Button>
+      <Button href={perfil.enlaces.github} variant="ghost" external>
+        GitHub
+      </Button>
+    </div>
+  </PageHero>
 
-  <!-- Proyectos -->
   <section class="py-20">
     <Container>
       <SectionHeading
         eyebrow="Proyectos"
-        title="Lo que estoy construyendo"
-        description="Cada proyecto existe para aprender un concepto a fondo y poder explicarlo: el problema, las decisiones y lo que salió mal."
+        title="Casos de estudio"
+        description="Proyectos explicados de principio a fin: el problema, la arquitectura, las decisiones con sus alternativas y lo que salió mal."
       />
       <div class="grid gap-4 sm:grid-cols-2">
         {proyectos.map((proyecto) => (
@@ -72,9 +72,7 @@ const principios = [
       </div>
 
       <div class="mt-10 rounded-lg bg-surface p-6">
-        <p class="mb-4 font-mono text-xs tracking-widest text-subtle uppercase">
-          En el laboratorio · próximamente
-        </p>
+        <p class="mb-4 font-mono text-xs tracking-widest text-subtle uppercase">Próximos proyectos</p>
         <ul class="grid gap-5 sm:grid-cols-3">
           {laboratorio.map((idea) => (
             <li>
@@ -88,10 +86,9 @@ const principios = [
     </Container>
   </section>
 
-  <!-- Cómo trabajo -->
   <section class="bg-surface py-20">
     <Container>
-      <SectionHeading eyebrow="Cómo trabajo" title="Tres reglas que sigo en todos mis proyectos" />
+      <SectionHeading eyebrow="Cómo trabajo" title="Tres principios en cada proyecto" />
       <ol class="grid gap-8 sm:grid-cols-3">
         {principios.map((p, i) => (
           <li>
@@ -109,24 +106,16 @@ const principios = [
     </Container>
   </section>
 
-  <!-- Stack -->
   <section class="py-20">
     <Container>
-      <SectionHeading eyebrow="Stack" title="Con qué trabajo" />
+      <SectionHeading eyebrow="Stack" title="Tecnologías" />
       <dl class="grid gap-6 sm:grid-cols-2">
-        {(
-          [
-            ['Frontend', perfil.stack.frontend],
-            ['Backend', perfil.stack.backend],
-            ['Datos', perfil.stack.datos],
-            ['Aprendiendo ahora', perfil.stack.aprendiendo],
-          ] as const
-        ).map(([titulo, items]) => (
+        {stack.map(({ titulo, items, tono }) => (
           <div>
             <dt class="mb-2 text-sm font-medium text-fg">{titulo}</dt>
             <dd class="flex flex-wrap gap-1.5">
               {items.map((item) => (
-                <Badge tone={titulo === 'Aprendiendo ahora' ? 'accent' : 'secondary'}>{item}</Badge>
+                <Badge tone={tono}>{item}</Badge>
               ))}
             </dd>
           </div>

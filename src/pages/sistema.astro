@@ -6,25 +6,26 @@ import Button from '../components/ui/Button.astro';
 import Badge from '../components/ui/Badge.astro';
 import Card from '../components/ui/Card.astro';
 import Callout from '../components/ui/Callout.astro';
+import PageHero from '../components/PageHero.astro';
 import Icon from '../components/ui/Icon.astro';
-import { NOMBRES_ICONOS } from '../components/ui/icons';
+import { NOMBRES_ICONOS } from '../components/ui/icon-names';
 
 const colores = [
-  { token: '--bg', uso: 'Fondo de página' },
-  { token: '--surface', uso: 'Secciones y fondos suaves' },
-  { token: '--elevated', uso: 'Tarjetas y elementos elevados' },
+  { token: '--bg', uso: 'Fondo de la página' },
+  { token: '--surface', uso: 'Bandas y zonas de apoyo' },
+  { token: '--elevated', uso: 'Tarjetas y navbar' },
   { token: '--fg', uso: 'Texto principal' },
-  { token: '--muted', uso: 'Texto secundario' },
-  { token: '--subtle', uso: 'Texto terciario y etiquetas' },
-  { token: '--border', uso: 'Separadores (cabecera, pie)' },
-  { token: '--secondary-soft', uso: 'Fondos secundarios' },
+  { token: '--muted', uso: 'Descripciones' },
+  { token: '--subtle', uso: 'Etiquetas y metadatos' },
+  { token: '--border', uso: 'Líneas que separan zonas' },
   { token: '--accent', uso: 'Acción principal' },
-  { token: '--accent-text', uso: 'Texto y enlaces de acento' },
-  { token: '--accent-soft', uso: 'Fondos de acento' },
-  { token: '--success-soft', uso: 'Fondos de éxito' },
-  { token: '--warning-soft', uso: 'Fondos de aviso' },
-  { token: '--danger-soft', uso: 'Fondos de error' },
-  { token: '--danger', uso: 'Texto y bordes de error (campos)' },
+  { token: '--accent-text', uso: 'Enlaces' },
+  { token: '--accent-soft', uso: 'Fondo de lo destacado' },
+  { token: '--secondary-soft', uso: 'Fondo de lo complementario' },
+  { token: '--success-soft', uso: 'Fondo de éxito' },
+  { token: '--warning-soft', uso: 'Fondo de aviso' },
+  { token: '--danger-soft', uso: 'Fondo de error' },
+  { token: '--danger', uso: 'Texto de error en formularios' },
 ];
 
 const tipos = [
@@ -52,33 +53,44 @@ const tipos = [
   },
 ];
 
-const radios = ['--radius-sm', '--radius-md', '--radius-lg'];
+const radios = [
+  { token: '--radius-sm', uso: 'Badges' },
+  { token: '--radius-md', uso: 'Botones y avisos' },
+  { token: '--radius-lg', uso: 'Tarjetas' },
+];
 
 const elevaciones = [
-  { token: '--shadow-xs', clase: 'shadow-xs', uso: 'Pegado al fondo: inputs, chips destacados.' },
-  { token: '--shadow-sm', clase: 'shadow-sm', uso: 'Tarjetas en reposo (Card).' },
-  { token: '--shadow-md', clase: 'shadow-md', uso: 'Tarjetas destacadas y menús desplegables.' },
-  { token: '--shadow-lg', clase: 'shadow-lg', uso: 'Diálogos y elementos flotantes.' },
+  { token: '--shadow-xs', clase: 'shadow-xs', uso: 'Casi pegado: controles de formulario.' },
+  { token: '--shadow-sm', clase: 'shadow-sm', uso: 'Tarjetas. El nivel por defecto.' },
+  { token: '--shadow-md', clase: 'shadow-md', uso: 'Lo que destaca o se despliega.' },
+  { token: '--shadow-lg', clase: 'shadow-lg', uso: 'Lo que flota encima: diálogos.' },
 ];
 ---
 
 <BaseLayout
   title="Sistema de diseño"
-  description="Tokens, tipografía y componentes del sistema de diseño de este portfolio."
+  description="Colores, tipografía, elevación, iconos y componentes que forman esta web."
 >
-  <Container class="py-16 sm:py-20">
+  <PageHero>
     <SectionHeading
       as="h1"
-      eyebrow="Sistema de diseño · v0.2"
+      class="mb-0"
+      eyebrow="Sistema de diseño · v1.0"
       title="Las piezas de esta web"
-      description="Tokens en dos niveles (primitivos y semánticos), tema claro y oscuro con light-dark() y componentes que solo usan tokens semánticos. Cambia el tema arriba a la derecha para ver cómo responde todo."
+      description="Diseñé este sistema para que toda la web salga de un puñado de valores con nombre (tokens). Ningún componente usa un color o una medida suelta: el tema oscuro o un cambio de marca se resuelven en un solo archivo. Todo cumple el contraste WCAG AA en claro y oscuro."
     />
+  </PageHero>
 
+  <Container class="pb-16 sm:pb-20">
     <!-- Color -->
-    <section class="mt-16" aria-labelledby="color">
-      <h2 id="color" class="mb-6 text-xl font-semibold">
-        Color semántico
+    <section aria-labelledby="color">
+      <h2 id="color" class="mb-2 text-xl font-semibold">
+        Color
       </h2>
+      <p class="mb-6 text-sm text-muted">
+        Nombré cada color por su papel, no por su tono: un componente pide «acción principal», nunca
+        «violeta». Elegí un violeta pastel como acento y un cian que lo acompaña sin competir.
+      </p>
       <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {colores.map(({ token, uso }) => (
           <li class="overflow-hidden rounded-md bg-elevated shadow-sm">
@@ -98,9 +110,8 @@ const elevaciones = [
         Tipografía
       </h2>
       <p class="mb-6 text-sm text-muted">
-        Tres papeles: <code class="font-mono text-xs">--font-display</code> para títulos,{' '}
-        <code class="font-mono text-xs">--font-body</code> para texto y{' '}
-        <code class="font-mono text-xs">--font-code</code> para etiquetas y código.
+        Una familia por papel: Space Grotesk da carácter a los títulos, Inter hace cómoda la lectura y
+        JetBrains Mono marca el código y las etiquetas.
       </p>
       <div class="divide-y divide-border rounded-lg bg-elevated shadow-sm">
         {tipos.map(({ clase, nombre, texto }) => (
@@ -114,14 +125,18 @@ const elevaciones = [
 
     <!-- Forma -->
     <section class="mt-16" aria-labelledby="forma">
-      <h2 id="forma" class="mb-6 text-xl font-semibold">
-        Radios
+      <h2 id="forma" class="mb-2 text-xl font-semibold">
+        Esquinas
       </h2>
+      <p class="mb-6 text-sm text-muted">
+        Tres radios: cuanto más grande el elemento, más redondeado, para que todo parezca de la misma familia.
+      </p>
       <ul class="flex flex-wrap gap-6">
-        {radios.map((token) => (
+        {radios.map(({ token, uso }) => (
           <li class="text-center">
             <div class="size-20 bg-accent-soft" style={`border-radius: var(${token})`} />
-            <p class="mt-2 font-mono text-xs text-muted">{token}</p>
+            <p class="mt-2 font-mono text-xs text-fg">{token}</p>
+            <p class="text-xs text-muted">{uso}</p>
           </li>
         ))}
       </ul>
@@ -133,9 +148,8 @@ const elevaciones = [
         Elevación
       </h2>
       <p class="mb-6 text-sm text-muted">
-        Cuatro niveles de sombra. Cuanto más arriba está algo, más grande y difusa es su sombra. En oscuro la
-        sombra casi no se ve: la elevación la marca sobre todo el fondo{' '}
-        <code class="font-mono text-xs">--elevated</code>, más claro.
+        Separo con sombra, no con bordes. Cuatro niveles indican qué está más cerca; en oscuro, donde la
+        sombra apenas se ve, también aclaro el fondo de las tarjetas.
       </p>
       <ul class="mt-8 grid grid-cols-2 gap-6 lg:grid-cols-4">
         {elevaciones.map(({ token, clase, uso }) => (
@@ -155,18 +169,17 @@ const elevaciones = [
         Iconos
       </h2>
       <p class="mb-6 text-sm text-muted">
+        Trazo grueso y redondeado, siempre a 20 px y del color del texto que acompañan. Iconos:{' '}
         <a class="text-accent-text underline" href="https://www.flaticon.com/uicons">
-          Uicons
-        </a>{' '}
-        de Flaticon, un SVG por archivo en <code class="font-mono text-xs">src/components/ui/icons/svg/</code>
-        . Se dibujan al 88 % de su caja y toman el color del texto. El crédito que pide su licencia está en el
-        pie.
+          Uicons by Flaticon
+        </a>
+        .
       </p>
       <Card>
         <ul class="grid grid-cols-3 gap-y-6 sm:grid-cols-6">
           {NOMBRES_ICONOS.map((icono) => (
             <li class="flex flex-col items-center gap-2 text-fg">
-              <Icon name={icono} class="size-6" />
+              <Icon name={icono} />
               <span class="font-mono text-[11px] text-subtle">{icono}</span>
             </li>
           ))}
@@ -190,8 +203,7 @@ const elevaciones = [
           <Button disabled>Deshabilitado</Button>
         </Card>
         <p class="mt-2 text-sm text-muted">
-          Un solo primario por vista. Con <code class="font-mono text-xs">href</code> se renderiza como
-          enlace.
+          Un solo primario por pantalla, para la acción que más importa; el resto, secundario o fantasma.
         </p>
       </div>
 
@@ -205,8 +217,7 @@ const elevaciones = [
           <Badge tone="danger">danger</Badge>
         </Card>
         <p class="mt-2 text-sm text-muted">
-          Para estados y etiquetas cortas, nunca como botón. Primario para lo importante, secundario para
-          acompañar.
+          Etiquetas que informan, no se pulsan. El color indica qué son: estado, concepto o tecnología.
         </p>
       </div>
 
@@ -228,8 +239,8 @@ const elevaciones = [
           </Callout>
         </div>
         <p class="mt-2 text-sm text-muted">
-          Fondo de color e icono en vez de borde. <code class="font-mono text-xs">dismissible</code> añade el
-          botón de cerrar.
+          Para lo que no conviene saltarse. Color e icono anticipan el tipo; los que no son críticos se pueden
+          cerrar.
         </p>
       </div>
 
@@ -239,29 +250,28 @@ const elevaciones = [
           <Card>
             <p class="font-semibold text-fg">Básica</p>
             <p class="mt-1 text-sm text-muted">
-              Contenedor con sombra <code class="font-mono text-xs">sm</code>, sin borde. Agrupa contenido
-              relacionado.
+              Agrupa contenido relacionado. Se separa del fondo con sombra, sin borde.
             </p>
           </Card>
 
           <Card>
             <span class="grid size-10 place-items-center rounded-md bg-accent-soft text-accent-soft-fg">
-              <Icon name="paleta" class="size-5" />
+              <Icon name="paleta" />
             </span>
             <p class="mt-4 font-semibold text-fg">Con icono</p>
-            <p class="mt-1 text-sm text-muted">Para listas de características o servicios.</p>
+            <p class="mt-1 text-sm text-muted">Para presentar ideas en lista, cada una con su icono.</p>
             <a
               href="#componentes"
               class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent-text"
             >
-              Ver más <Icon name="flecha" class="size-4" />
+              Ver más <Icon name="flecha" />
             </a>
           </Card>
 
           <Card>
             <p class="font-semibold text-fg">Con acciones</p>
             <p class="mt-1 text-sm text-muted">
-              La básica con botones al final. Sin fondo ni línea de pie: el espacio basta para separar.
+              Cuando la tarjeta lleva a algo. Los botones van al final, separados solo por espacio.
             </p>
             <div class="mt-5 flex flex-wrap gap-2">
               <Button size="sm">Ver proyecto</Button>
@@ -282,7 +292,7 @@ const elevaciones = [
               </div>
               <p class="mt-3 font-semibold text-fg">Con imagen</p>
               <p class="mt-1 text-sm text-muted">
-                Para proyectos y artículos. La imagen va a sangre, sin relleno.
+                Para proyectos y artículos. La imagen ocupa todo el ancho, sin margen.
               </p>
             </div>
           </Card>

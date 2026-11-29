@@ -2,50 +2,53 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Container from '../components/ui/Container.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
+import PageHero from '../components/PageHero.astro';
 import Button from '../components/ui/Button.astro';
 import { perfil } from '../data/perfil';
 
-// Borrador: Santiago tiene que revisar y completar este texto (docs/roadmap.md).
+// Pendiente de revisión por Santiago (docs/roadmap.md).
 const flujo = [
   {
-    titulo: 'Briefing antes de código',
-    texto:
-      'Qué, por qué, dónde, reglas, qué queda fuera y cuándo está hecho. La calidad de lo que sale depende de lo que entra.',
+    titulo: 'Entender el problema primero',
+    texto: 'Antes de escribir código defino qué se hace, por qué, qué queda fuera y cuándo está terminado.',
   },
   {
-    titulo: 'Tres modos de trabajo con IA',
+    titulo: 'IA como herramienta, criterio propio',
     texto:
-      'Aprender (escribo yo y la IA me guía), construir (la IA implementa con mis reglas y reviso cada cambio) y mecánico (lo repetitivo).',
+      'La uso para lo mecánico y para ir más rápido; las decisiones y la revisión de cada cambio son mías.',
   },
   {
-    titulo: 'Un control antes de subir',
+    titulo: 'Nada se sube en rojo',
     texto:
-      'Tipos, tests y build en verde, revisión del cambio contra mis principios y la pregunta clave: ¿lo puedo explicar?',
+      'Tipos, pruebas y build en verde, y una revisión del cambio contra mis principios antes de cada entrega.',
   },
   {
-    titulo: 'Decisiones documentadas',
-    texto: 'Las elecciones importantes quedan en ADRs con las alternativas que descarté y cuándo revisarlas.',
+    titulo: 'Decisiones por escrito',
+    texto: 'Las elecciones importantes quedan en ADRs con las alternativas descartadas y cuándo revisarlas.',
   },
 ];
 ---
 
 <BaseLayout title="Sobre mí" description={`Quién es ${perfil.nombre} y cómo trabaja.`}>
-  <Container size="prose" class="py-16 sm:py-20">
+  <PageHero ancho="prose">
     <SectionHeading
       as="h1"
+      class="mb-0"
       eyebrow="Sobre mí"
       title={`Soy ${perfil.nombreCorto}, ${perfil.rol.toLowerCase()} en ${perfil.ubicacion}.`}
     />
+  </PageHero>
 
+  <Container size="prose" class="pb-16 sm:pb-20">
     <div class="prose">
       <p>
-        Trabajo con TypeScript de punta a punta: React y Next.js en el frontend, Node.js en el backend y
-        PostgreSQL como base de datos. Mi objetivo ahora es crecer hacia un perfil senior que también domine
-        DevOps y cloud.
+        Trabajo con TypeScript en todo el stack: React y Next.js en la interfaz, Node.js en el backend y
+        PostgreSQL en los datos. Me interesa la arquitectura que aguanta el crecimiento: dominio separado de
+        la infraestructura, tipos estrictos y pruebas que dan confianza para cambiar.
       </p>
       <p>
-        Por eso construyo proyectos pensados para aprender un concepto a fondo (colas, eventos,
-        infraestructura como código) y poder explicarlo. Cada uno tiene su caso de estudio en esta web.
+        Ahora amplío hacia DevOps y cloud: contenedores, AWS e infraestructura como código. Cada proyecto de
+        esta web tiene su caso de estudio con las decisiones que tomé.
       </p>
     </div>
 

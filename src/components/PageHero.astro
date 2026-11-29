@@ -1,0 +1,35 @@
+---
+import { cva, type VariantProps } from 'class-variance-authority';
+import Container from './ui/Container.astro';
+
+/**
+ * Cabecera de página: abre cada pantalla con la cuadrícula de fondo, que se desvanece hacia
+ * abajo a la derecha. Es la firma visual del sitio.
+ */
+const hero = cva('relative', {
+  variants: {
+    size: {
+      lg: 'py-20 sm:py-28',
+      md: 'pt-16 pb-12 sm:pt-20 sm:pb-14',
+    },
+  },
+  defaultVariants: { size: 'md' },
+});
+
+interface Props extends VariantProps<typeof hero> {
+  /** Ancho del contenido: el de la página o el de lectura. */
+  ancho?: 'page' | 'prose';
+}
+
+const { size, ancho = 'page' } = Astro.props;
+---
+
+<section class="relative overflow-hidden">
+  <div
+    class="pointer-events-none absolute inset-0 [background-image:linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_top_left,black_20%,transparent_70%)] opacity-60"
+    aria-hidden="true"
+  ></div>
+  <Container size={ancho} class={hero({ size })}>
+    <slot />
+  </Container>
+</section>

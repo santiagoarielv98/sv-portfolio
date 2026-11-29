@@ -1,6 +1,6 @@
 ---
 titulo: Portfolio y sistema de diseño
-resumen: Esta web. Un sistema de diseño propio con tokens y temas claro/oscuro, y un sitio de contenido rápido donde publico mis casos de estudio.
+resumen: Esta web y el sistema de diseño que la sostiene. Tokens con tema claro y oscuro, componentes accesibles y casos de estudio tipados, sin JavaScript que no haga falta.
 estado: en-curso
 fecha: 2026-11-28
 stack: [Astro, TypeScript, Tailwind CSS, MDX]
@@ -10,58 +10,82 @@ destacado: true
 
 import Callout from '../../components/ui/Callout.astro';
 
-<Callout title="Caso de estudio en curso">
-  Esta es la primera versión. Lo voy completando a medida que itero la web; las secciones vacías están
-  marcadas.
+<Callout title="Versión 1">
+  Terminada y en revisión antes de publicarla. El caso de estudio refleja el estado actual.
 </Callout>
 
 ## El problema
 
-Quería un portfolio que no fuera una lista de capturas, sino un sitio donde explicar cómo pienso:
-qué problema resuelve cada proyecto, qué decidí y por qué. Y quería entender de verdad cómo se
-construye un sistema de diseño, en vez de usar uno hecho sin saber por qué funciona.
+Quería un portfolio que explicara cómo pienso, no una galería de capturas: qué problema resuelve
+cada proyecto, qué decidí y por qué. Y quería diseñar mi propio sistema de diseño para entender
+cada decisión, en lugar de adoptar uno hecho.
 
 ## Restricciones
 
-- Tenía que estar publicado pronto: mejor una v1 pequeña en línea que una perfecta sin terminar.
-- Rápido y accesible, sin JavaScript que no haga falta.
-- El sistema de diseño tenía que poder reutilizarse en mis siguientes proyectos, que serán React.
+- Publicar pronto: una versión pequeña y terminada antes que una perfecta a medias.
+- Rápido y accesible (WCAG AA), sin JavaScript que no haga falta.
+- Que el sistema sirva también para mis próximos proyectos en React.
+
+El sistema se puede ver en vivo en [/sistema](/sistema/).
 
 ## Arquitectura
 
-Astro genera páginas estáticas. Los casos de estudio son archivos MDX validados con un schema
-de Zod: si un proyecto no tiene título o su estado no es válido, la web no compila.
+Astro genera páginas estáticas. Los casos de estudio son MDX validados con un schema de Zod: si a
+un proyecto le falta el título o su estado no es válido, la web no compila.
 
 ```
-tokens.css      primitivos (grises, acento, radios) → semánticos (--bg, --fg, --accent…)
-global.css      puente tokens → utilidades de Tailwind (@theme inline)
-components/ui/  Button, Badge, Card, Callout… solo usan tokens semánticos
-content/        casos de estudio en MDX, tipados
-pages/          inicio, proyectos, sistema de diseño, sobre mí
+styles/tokens.css   primitivos (grises, violeta, cian…) → semánticos (--bg, --accent…)
+styles/global.css   puente tokens → utilidades de Tailwind (@theme inline)
+components/ui/      Button, Badge, Card, Callout, Icon: variantes con cva, solo tokens semánticos
+icons/              un SVG por icono, servidos con astro-icon
+content/            casos de estudio en MDX, tipados
 ```
 
-## Tres decisiones
+## Cuatro decisiones
 
-**Astro en lugar de Next.js.** Es un sitio de contenido: Astro sirve HTML sin JavaScript por
-defecto y deja meter componentes React solo donde haga falta interactividad. Next.js habría
-añadido un runtime que esta web no necesita. Mis proyectos full stack sí van en Next.js.
+**Astro en lugar de Next.js.** Es un sitio de contenido: Astro sirve HTML sin JavaScript y deja
+añadir componentes interactivos solo donde hacen falta. Mis proyectos full stack sí usan Next.js.
 
-**Tokens en dos niveles.** Los componentes nunca usan un color concreto, sino un papel
-(`--bg`, `--accent`…). Cambiar de tema o de marca es tocar un solo archivo.
+**Tokens en dos niveles.** Los componentes nunca usan un color, sino un papel (`--bg`,
+`--accent`). Cada token declara su valor claro y oscuro en una línea con `light-dark()`, así el
+tema oscuro no duplica la paleta.
 
-**`light-dark()` para los temas.** Cada token declara su valor claro y oscuro en una sola línea
-y el navegador elige según `color-scheme`. Evita duplicar toda la paleta en un bloque oscuro.
+**Elegir la identidad viéndola, no imaginándola.** Las tres propuestas de marca, las cinco de
+sombra y las variantes de iconos se compararon con un selector temporal sobre la web real.
+Decidir con el diseño delante evitó debates en abstracto; los selectores se borraron al elegir.
+
+**Variantes con cva.** Botones, badges, avisos y tarjetas declaran sus variantes con
+class-variance-authority, y `cn()` (clsx + tailwind-merge) resuelve choques cuando alguien pasa
+clases propias.
 
 ## Lo que salió mal
 
-_Pendiente: lo escribo al cerrar la v1._
+**La primera paleta no cumplía el contraste mínimo.** Se veía bien, pero la auditoría con axe
+encontró grises de texto a 3,2:1 (el mínimo es 4,5:1) y un anillo de foco a 2,1:1 en el tema claro.
+Ajusté la luminosidad de los grises y creé un token de foco propio. Ahora las seis páginas pasan sin
+infracciones en los dos temas.
+
+**El código resaltado era invisible en el tema claro.** El resaltador usaba un tema oscuro sobre
+un fondo claro (1,1:1). Lo resolví con dos temas, uno por modo, elegidos con el mismo `light-dark()`
+que el resto de colores.
+
+**Reinventé lo que ya existía.** Para los iconos escribí un cargador propio de SVG. Funcionaba, pero
+era código que mantener; lo sustituí por astro-icon, que además optimiza y reutiliza cada icono.
 
 ## Cómo sé que funciona
 
-- La compilación valida el contenido y los tipos (`astro check`).
-- Contraste revisado en claro y oscuro.
-- _Pendiente: Lighthouse y prueba con lector de pantalla._
+- Cada push pasa en CI tipos (`astro check`), formato y build.
+- axe: 0 infracciones WCAG 2.2 AA en las seis páginas, en claro y en oscuro.
+- Navegación completa con teclado y foco visible.
+- Pendiente: Lighthouse y prueba con lector de pantalla.
 
 ## Qué cambiaría
 
-_Pendiente._
+Automatizaría la auditoría de accesibilidad en el CI desde el primer día: hecha a mano, los
+problemas aparecieron tarde. Y buscaría una librería antes de escribir infraestructura propia.
+
+## Cómo lo construí
+
+Con Claude Code dentro de un flujo propio: un documento de principios que manda sobre cualquier
+sugerencia, un control antes de cada commit y las decisiones registradas como ADRs. La IA aceleró
+la escritura; el criterio y la revisión de cada cambio fueron míos.

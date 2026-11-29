@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Container from '../../components/ui/Container.astro';
+import PageHero from '../../components/PageHero.astro';
 import SectionHeading from '../../components/ui/SectionHeading.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getProyectos } from '../../lib/proyectos';
@@ -9,13 +10,16 @@ const proyectos = await getProyectos();
 ---
 
 <BaseLayout title="Proyectos" description="Proyectos y casos de estudio de Santiago Ariel Villanueva.">
-  <Container class="py-16 sm:py-20">
+  <PageHero>
     <SectionHeading
       as="h1"
+      class="mb-0"
       eyebrow="Proyectos"
       title="Casos de estudio"
-      description="Para cada proyecto cuento el problema, la arquitectura, las decisiones que tomé con sus alternativas y lo que salió mal."
+      description="En cada uno cuento el problema, la arquitectura, las decisiones que tomé con sus alternativas y lo que salió mal."
     />
+  </PageHero>
+  <Container class="pb-16 sm:pb-20">
     <div class="grid gap-4 sm:grid-cols-2">
       {proyectos.map((proyecto) => (
         <ProjectCard proyecto={proyecto} nivel="h2" />
