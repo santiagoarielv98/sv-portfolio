@@ -11,9 +11,9 @@ concurrency:
 
 jobs:
   check:
-    name: tipos · formato · build
+    name: tipos · formato · build · accesibilidad
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -22,4 +22,15 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Tipos, formato y build (deja dist/ listo para las pruebas).
       - run: pnpm check
+      # axe en todas las páginas y los dos temas, contra el build de producción.
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:a11y
+      - name: Informe de Playwright si falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: test-results/
+          retention-days: 7
