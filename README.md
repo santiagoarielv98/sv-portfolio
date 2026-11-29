@@ -3,8 +3,8 @@
 Mi portfolio y el sistema de diseño que lo sostiene. Construido con Astro, Tailwind CSS 4 y MDX.
 
 - **Casos de estudio**: cada proyecto con su problema, arquitectura, decisiones y lo que salió mal.
-- **Sistema de diseño**: tokens en dos niveles y temas claro/oscuro con `light-dark()`. Se puede
-  ver en `/sistema`.
+- **Sistema de diseño**: tokens en dos niveles, temas claro/oscuro con `light-dark()`, componentes
+  con variantes en cva e iconos con astro-icon. Cumple WCAG AA. Se puede ver en `/sistema`.
 
 ## Levantarlo
 
@@ -26,5 +26,5 @@ y la responsabilidad sobre el código son míos.
 
 ## Decisiones
 
-En [`docs/adr/`](docs/adr/): por qué Astro, por qué el sistema de diseño vive aquí por ahora y
-cómo funcionan los temas. Lo que viene, en [`docs/roadmap.md`](docs/roadmap.md).
+En [`docs/adr/`](docs/adr/): framework, sistema de diseño, temas, despliegue, identidad visual e
+iconos. Accesibilidad en [`docs/accesibilidad.md`](docs/accesibilidad.md). Lo que viene, en [`docs/roadmap.md`](docs/roadmap.md).

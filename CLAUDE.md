@@ -9,8 +9,9 @@ Mi portfolio público (Astro) y el sistema de diseño que lo sostiene. Las regla
 src/
 ├── styles/tokens.css      tokens: primitivos → semánticos, temas con light-dark()
 ├── styles/global.css      puente tokens → Tailwind 4 (@theme inline) + estilos .prose
-├── components/ui/         sistema de diseño: Button, Badge, Card, Callout (con icono y cierre), Container, SectionHeading
-├── components/            piezas del sitio: Header, Footer, ThemeToggle, ProjectCard, BaseHead
+├── components/ui/         sistema de diseño: Button, Badge, Card, Callout, Icon… (variantes con cva)
+├── icons/                 SVG de los iconos (astro-icon)
+├── components/            piezas del sitio: Header, Footer, PageHero, ThemeToggle, ProjectCard, BaseHead
 ├── layouts/               BaseLayout
 ├── content/proyectos/     casos de estudio en MDX (schema en src/content.config.ts)
 ├── data/                  perfil.ts (datos personales) · laboratorio.ts (proyectos planificados)
@@ -36,13 +37,18 @@ pnpm format         # prettier --write .
   `tokens.css` y se muestra en `/sistema`.
 - **Todo componente nuevo de `ui/` aparece en `/sistema`** con sus variantes y cuándo usarlo.
 - **Claro y oscuro siempre**: revisar los dos antes de dar algo por terminado.
+- **Cada página abre con `<PageHero>`** (cuadrícula de fondo; `size="lg"` en el inicio y la 404).
+- **Tono del contenido**: profesional y en primera persona, pensado para recruiters; conciso.
 - **Identidad (ADR 0005)**: elevación con sombra (`shadow-md`), no con bordes; badges y avisos con
   fondo de color; sin transiciones ni hover en tarjetas; `--accent` nunca como color de texto
   (para eso `text-accent-text`). Secundario (cian) solo en fondos suaves.
-- **Iconos solo con `<Icon name="…" />`** (`src/components/ui/Icon.astro`), con nombres semánticos
-  (`aviso`, `cerrar`…): un SVG de Uicons por archivo en `src/components/ui/icons/svg/` (ADR 0006).
-  Icono nuevo = descargarlo de Flaticon, guardarlo ahí con su nombre y añadirlo a `NombreIcono`.
-  No quitar el crédito del pie.
+- **Iconos solo con `<Icon name="…" />`** (`src/components/ui/Icon.astro`, sobre astro-icon), con
+  nombres semánticos (`aviso`, `cerrar`…): un SVG de Uicons por archivo en `src/icons/` (ADR 0006).
+  Icono nuevo = descargarlo de Flaticon, guardarlo ahí y añadir su nombre a `ui/icon-names.ts`.
+  Siempre 20 px (por defecto). No quitar el crédito de Flaticon de `/sistema`.
+- **Variantes con `cva`** (class-variance-authority) y clases con `cn()` (`src/lib/cn.ts`, clsx +
+  tailwind-merge) cuando el componente acepta `class` de fuera: así una clase pasada pisa a la
+  por defecto sin choques.
 - **Accesibilidad AA** (`docs/accesibilidad.md`): `text-subtle` y `text-muted` ya cumplen 4,5:1;
   no crear grises nuevos para texto sin medirlos. El foco usa `--focus`, nunca `--accent`.
 - **Bordes solo para separar** (pie, filas de una lista, bloque de metadatos en móvil). Nunca para

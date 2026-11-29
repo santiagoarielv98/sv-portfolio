@@ -27,6 +27,10 @@ pares de tokens calculado a mano y prueba de navegación con teclado.
 - Teclado: el primer Tab muestra «Saltar al contenido»; el foco es visible en todos los elementos.
 - Sin animaciones (ADR 0005), así que no hay nada que respetar en `prefers-reduced-motion`.
 
+### Repetición 2026-11-28 (tras rediseñar textos, iconos y cabeceras)
+
+axe de nuevo sobre las 6 páginas en los dos temas: **0 infracciones**.
+
 ### No verificado todavía
 
 - Lector de pantalla real (NVDA o VoiceOver).
