@@ -8,9 +8,9 @@ export const perfil = {
   rol: 'Desarrollador Full Stack',
   ubicacion: 'Buenos Aires, Argentina',
   // Pendiente de revisión por Santiago (docs/roadmap.md).
-  titular: 'Construyo aplicaciones web completas con TypeScript, de la interfaz a la base de datos.',
+  titular: 'Construyo aplicaciones web, de la interfaz al despliegue.',
   bajada:
-    'Me importa el software que se mantiene: arquitectura clara, tipos estrictos y decisiones documentadas. Ahora amplío hacia DevOps y cloud.',
+    'Me importa el software que se mantiene: arquitectura clara, tipos estrictos y decisiones documentadas.',
   enlaces: {
     github: 'https://github.com/santiagoarielv98',
     linkedin: 'https://www.linkedin.com/in/santiagoarielv/',
