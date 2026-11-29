@@ -40,8 +40,9 @@ pnpm format         # prettier --write .
   fondo de color; sin transiciones ni hover en tarjetas; `--accent` nunca como color de texto
   (para eso `text-accent-text`). Secundario (cian) solo en fondos suaves.
 - **Iconos solo con `<Icon name="…" />`** (`src/components/ui/Icon.astro`), con nombres semánticos
-  (`aviso`, `cerrar`…) definidos en `src/components/ui/icons/` (Uicons, peso medio, ADR 0006).
-  Un icono nuevo hay que extraerlo de la fuente de Uicons. No quitar el crédito del pie.
+  (`aviso`, `cerrar`…): un SVG de Uicons por archivo en `src/components/ui/icons/svg/` (ADR 0006).
+  Icono nuevo = descargarlo de Flaticon, guardarlo ahí con su nombre y añadirlo a `NombreIcono`.
+  No quitar el crédito del pie.
 - **Accesibilidad AA** (`docs/accesibilidad.md`): `text-subtle` y `text-muted` ya cumplen 4,5:1;
   no crear grises nuevos para texto sin medirlos. El foco usa `--focus`, nunca `--accent`.
 - **Bordes solo para separar** (pie, filas de una lista, bloque de metadatos en móvil). Nunca para

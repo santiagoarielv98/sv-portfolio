@@ -20,7 +20,7 @@ selector temporal en `/sistema`. Santiago eligió C y pidió ajustes.
   opcionalmente, botón de cerrar.
 - **Casi sin movimiento**: sin transiciones ni hover en tarjetas; los cambios de color al pasar
   el cursor son instantáneos.
-- **Iconos**: componente propio `<Icon>` con nombres semánticos; Uicons en peso medio (ADR 0006).
+- **Iconos**: componente propio `<Icon>` con nombres semánticos; SVG de Uicons (ADR 0006).
   Lucide descartado por trazo demasiado fino.
 - **Navbar** sólida (`--elevated`), sin borde ni transparencia.
 - **Elevación**: escala de 4 niveles (`--shadow-xs/sm/md/lg`) con estilo «Nítida» (capas cortas).

@@ -12,7 +12,7 @@
 
 ## Decisiones tomadas (2026-11-28)
 
-- Iconos: **Uicons Rounded en peso medio propio, al 88 %** (ADR 0006), con crédito en el pie.
+- Iconos: **SVG de Uicons elegidos por Santiago**, uno por archivo (ADR 0006), con crédito en el pie.
 - Sombras: **solo «Nítida»**.
 
 - Experiencia laboral: **sí, con detalle** (empresa, rol, fechas y 2-3 logros, solo lo público).
@@ -26,6 +26,8 @@
 - [ ] **Experiencia**: datos de cada puesto (empresa, rol, fechas, qué hiciste y qué se puede
       contar públicamente).
 - [ ] **Titular y bio**: el texto de inicio y de «Sobre mí» es un borrador. ¿Te representa?
+- [ ] **Icono de éxito**: falta un check en círculo (p. ej. `check-circle` de Uicons) para el aviso
+      de éxito; hoy va sin icono.
 - [ ] **Cards**: ¿se quedan las 4 variantes (básica, con acciones, con icono, con imagen)?
 - [ ] **Foto o avatar**: ¿sí o no?
 - [ ] **Contacto**: ¿solo LinkedIn y GitHub, o también email?

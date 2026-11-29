@@ -1,36 +1,35 @@
-# ADR 0006: Iconos Uicons Rounded en un peso medio propio, como SVG
+# ADR 0006: Iconos Uicons como archivos SVG, uno por icono
 
 - Fecha: 2026-11-28
-- Estado: Aceptada (elegida por Santiago tras comparar en `/sistema`)
+- Estado: Aceptada (iconos elegidos y descargados por Santiago desde Flaticon)
 
 ## Contexto
 
-Lucide resultó demasiado fino para la identidad. Se compararon en la web Phosphor Bold y tres
-variantes de [Uicons](https://www.flaticon.com/uicons) Rounded de Flaticon. Santiago prefirió Uicons
-al 88 % de su caja, con un grosor entre Bold y Regular, que Uicons no ofrece.
+Lucide resultó demasiado fino para la identidad. Se compararon en la web Phosphor Bold y varias
+variantes de [Uicons](https://www.flaticon.com/uicons) de Flaticon, incluido un peso medio propio
+(Regular engordado con un trazo). Al final Santiago eligió en Flaticon los iconos concretos que
+quiere y los descargó como SVG.
 
 ## Decisión
 
-- **Uicons Rounded**, extraídos como paths SVG desde las fuentes oficiales (`fonttools`), solo
-  para los iconos que usa el sitio. Datos en `src/components/ui/icons/uicons.ts`.
-- **Peso medio propio**: el glifo Regular con un trazo del mismo color (`stroke-width` 6 sobre una
-  cuadrícula de 300), que lo engorda 3 unidades por lado.
-- **88 % de la caja**: el `viewBox` lleva 20 unidades de margen.
-- **Atribución en el pie**, porque la licencia gratuita de Flaticon la exige.
-- Un solo componente `<Icon name="…">` con nombres semánticos (`aviso`, `cerrar`…).
+- **Un archivo SVG por icono** en `src/components/ui/icons/svg/`, con nombre semántico
+  (`aviso.svg`, `cerrar.svg`…). `icons/index.ts` los carga todos con `import.meta.glob`, limpia
+  el export (cabecera XML, ids, tamaños fijos) y añade un 7 % de margen por lado (~88 % de la caja).
+- **Un solo componente** `<Icon name="…">`; toma el color del texto (`currentColor`).
+- **Atribución en el pie** («Iconos: Uicons by Flaticon»), porque la licencia gratuita la exige.
 
 ## Alternativas consideradas
 
-- **Fuente de iconos oficial (CSS + woff2)**: ~600 KB para usar 10 iconos y peor accesibilidad.
+- **Fuente de iconos oficial (CSS + woff2)**: ~600 KB para unos 10 iconos y peor accesibilidad.
+- **Glifos extraídos de la fuente con un script y peso medio propio**: funcionaba, pero añadir un
+  icono exigía regenerar datos; con archivos SVG basta con dejarlos en la carpeta.
 - **Phosphor Bold**: MIT y sin atribución, pero a Santiago le gustó más el dibujo de Uicons.
-- **Uicons Bold o Regular tal cual**: uno demasiado grueso y otro demasiado fino.
-- **Adelgazar Bold con un filtro SVG (`feMorphology`)**: peor calidad de dibujo y más coste.
 
 ## Consecuencias
 
-- Positivas: ~15 KB de datos para todos los iconos, sin peticiones extra; el peso se ajusta
-  cambiando un número.
-- Negativas: añadir un icono exige volver a extraerlo de la fuente (`scripts/extract-uicons.py`).
-  Hay que mantener el crédito.
-- Cuándo revisarla: si se necesitan muchos iconos nuevos o se quiere quitar la atribución
-  (licencia Premium o cambio a una librería MIT).
+- Positivas: añadir un icono es descargarlo y guardarlo con su nombre; sin peticiones extra (se
+  incrustan en el HTML).
+- Negativas: los SVG de Flaticon vienen en dos cuadrículas (24 y 512); el margen es proporcional,
+  así que se ven iguales, pero conviene revisar cada icono nuevo en `/sistema`. Hay que mantener
+  el crédito.
+- Cuándo revisarla: si se quiere quitar la atribución (licencia Premium o librería MIT).
