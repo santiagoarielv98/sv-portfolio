@@ -12,6 +12,9 @@
 
 ## Decisiones tomadas (2026-11-28)
 
+- Iconos: **Uicons Rounded en peso medio propio, al 88 %** (ADR 0006), con crédito en el pie.
+- Sombras: **solo «Nítida»**.
+
 - Experiencia laboral: **sí, con detalle** (empresa, rol, fechas y 2-3 logros, solo lo público).
 - Identidad visual: **C · Eléctrica** con ajustes (ADR 0005).
 - Deploy: **Cloudflare** (ADR 0004, pasos en `docs/deploy.md`).
@@ -23,9 +26,7 @@
 - [ ] **Experiencia**: datos de cada puesto (empresa, rol, fechas, qué hiciste y qué se puede
       contar públicamente).
 - [ ] **Titular y bio**: el texto de inicio y de «Sobre mí» es un borrador. ¿Te representa?
-- [ ] **Iconos**: ¿Phosphor Bold, Uicons Bold al 88 % o Uicons Regular? (selector en `/sistema`
-      que cambia toda la interfaz; Flaticon exige crédito en el pie)
-- [ ] **Cards**: ¿qué variantes se quedan (básica, con icono, con cabecera y pie, con imagen)?
+- [ ] **Cards**: ¿se quedan las 4 variantes (básica, con acciones, con icono, con imagen)?
 - [ ] **Foto o avatar**: ¿sí o no?
 - [ ] **Contacto**: ¿solo LinkedIn y GitHub, o también email?
 
