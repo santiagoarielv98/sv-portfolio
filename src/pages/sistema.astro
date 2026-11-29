@@ -7,7 +7,7 @@ import Badge from '../components/ui/Badge.astro';
 import Card from '../components/ui/Card.astro';
 import Callout from '../components/ui/Callout.astro';
 import Icon from '../components/ui/Icon.astro';
-import { NOMBRES_ICONOS, type SetIconos } from '../components/ui/icons';
+import { NOMBRES_ICONOS } from '../components/ui/icons';
 
 const colores = [
   { token: '--bg', uso: 'Fondo de página' },
@@ -59,16 +59,6 @@ const elevaciones = [
   { token: '--shadow-sm', clase: 'shadow-sm', uso: 'Tarjetas en reposo (Card).' },
   { token: '--shadow-md', clase: 'shadow-md', uso: 'Tarjetas destacadas y menús desplegables.' },
   { token: '--shadow-lg', clase: 'shadow-lg', uso: 'Diálogos y elementos flotantes.' },
-];
-
-const sets: { id: SetIconos; nombre: string; detalle: string }[] = [
-  { id: 'uicons-bold', nombre: 'Bold', detalle: 'Peso original más grueso de Uicons.' },
-  {
-    id: 'uicons-medio',
-    nombre: 'Medio · el del sitio',
-    detalle: 'Regular engordado con un trazo de 6 unidades.',
-  },
-  { id: 'uicons-regular', nombre: 'Regular', detalle: 'Peso original más fino de Uicons.' },
 ];
 ---
 
@@ -168,29 +158,20 @@ const sets: { id: SetIconos; nombre: string; detalle: string }[] = [
         <a class="text-accent-text underline" href="https://www.flaticon.com/uicons">
           Uicons
         </a>{' '}
-        de Flaticon, variante Rounded al 88 % de su caja. Uicons solo trae pesos fijos, así que el del sitio
-        es un punto medio propio. El crédito que pide su licencia está en el pie.
+        de Flaticon, un SVG por archivo en <code class="font-mono text-xs">src/components/ui/icons/svg/</code>
+        . Se dibujan al 88 % de su caja y toman el color del texto. El crédito que pide su licencia está en el
+        pie.
       </p>
-      <div class="grid gap-4 lg:grid-cols-3">
-        {sets.map(({ id, nombre, detalle }) => (
-          <Card>
-            <p class="font-semibold text-fg">{nombre}</p>
-            <p class="mt-1 text-xs text-muted">{detalle}</p>
-            <ul class="mt-5 grid grid-cols-5 gap-y-5">
-              {NOMBRES_ICONOS.map((icono) => (
-                <li class="flex flex-col items-center gap-2 text-fg">
-                  <Icon name={icono} set={id} class="size-6" />
-                  <span class="font-mono text-[10px] text-subtle">{icono}</span>
-                </li>
-              ))}
-            </ul>
-            <div class="mt-5 flex items-center gap-3 rounded-md bg-accent-soft px-3 py-2 text-sm text-accent-soft-fg">
-              <Icon name="info" set={id} class="size-5" />
-              <span>Así se ve en un aviso</span>
-            </div>
-          </Card>
-        ))}
-      </div>
+      <Card>
+        <ul class="grid grid-cols-3 gap-y-6 sm:grid-cols-6">
+          {NOMBRES_ICONOS.map((icono) => (
+            <li class="flex flex-col items-center gap-2 text-fg">
+              <Icon name={icono} class="size-6" />
+              <span class="font-mono text-[11px] text-subtle">{icono}</span>
+            </li>
+          ))}
+        </ul>
+      </Card>
     </section>
 
     <!-- Componentes -->
@@ -265,7 +246,7 @@ const sets: { id: SetIconos; nombre: string; detalle: string }[] = [
 
           <Card>
             <span class="grid size-10 place-items-center rounded-md bg-accent-soft text-accent-soft-fg">
-              <Icon name="consejo" class="size-5" />
+              <Icon name="paleta" class="size-5" />
             </span>
             <p class="mt-4 font-semibold text-fg">Con icono</p>
             <p class="mt-1 text-sm text-muted">Para listas de características o servicios.</p>

@@ -13,10 +13,11 @@ interface Props {
 
 const { tone = 'info', title, dismissible = false } = Astro.props;
 
-const tones: Record<Tone, { clases: string; icono: NombreIcono }> = {
+/** El icono es opcional: el éxito no lleva hasta tener un icono de check (docs/roadmap.md). */
+const tones: Record<Tone, { clases: string; icono?: NombreIcono }> = {
   info: { clases: 'bg-accent-soft text-accent-soft-fg', icono: 'info' },
   tip: { clases: 'bg-secondary-soft text-secondary-soft-fg', icono: 'consejo' },
-  success: { clases: 'bg-success-soft text-success-soft-fg', icono: 'exito' },
+  success: { clases: 'bg-success-soft text-success-soft-fg' },
   warning: { clases: 'bg-warning-soft text-warning-soft-fg', icono: 'aviso' },
   error: { clases: 'bg-danger-soft text-danger-soft-fg', icono: 'error' },
 };
@@ -25,7 +26,7 @@ const { clases, icono } = tones[tone];
 ---
 
 <aside class:list={['flex gap-3 rounded-md px-4 py-3 text-sm', clases]} data-callout>
-  <Icon name={icono} class="size-5" />
+  {icono && <Icon name={icono} class="size-5" />}
   <div class="min-w-0 flex-1">
     {title && <p class="mb-0.5 font-semibold">{title}</p>}
     <div class="text-fg/80 [&_a]:underline">

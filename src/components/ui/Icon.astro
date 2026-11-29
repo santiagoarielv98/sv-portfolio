@@ -1,26 +1,25 @@
 ---
-import { iconos, SET_POR_DEFECTO, type NombreIcono, type SetIconos } from './icons';
+import { iconos, type NombreIcono } from './icons';
 
 interface Props {
   name: NombreIcono;
-  /** Otro peso (solo para la comparación de /sistema). */
-  set?: SetIconos;
   class?: string;
   /** Texto para lectores de pantalla. Sin él, el icono es decorativo. */
   label?: string;
 }
 
-const { name, set = SET_POR_DEFECTO, class: className, label } = Astro.props;
-const { viewBox, contenido } = iconos[set][name];
+const { name, class: className, label } = Astro.props;
+const icono = iconos[name];
+if (!icono) throw new Error(`Icono «${name}» no encontrado en src/components/ui/icons/svg/`);
 ---
 
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox={viewBox}
+  viewBox={icono.viewBox}
   fill="currentColor"
   class:list={['shrink-0', className]}
   role={label ? 'img' : undefined}
   aria-label={label}
   aria-hidden={label ? undefined : 'true'}
-  set:html={contenido}
+  set:html={icono.contenido}
 />

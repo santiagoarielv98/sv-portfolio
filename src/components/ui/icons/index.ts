@@ -1,44 +1,48 @@
-import { uiconsBold, uiconsRegular } from './uicons';
-
 /**
- * Iconos: Uicons Rounded de Flaticon (ADR 0006). Nombres semánticos: el componente pide «aviso»,
- * no «triangle-warning». Cambiar de librería o de peso no toca el resto del sitio.
+ * Iconos del sitio (ADR 0006): SVG de Uicons de Flaticon guardados en ./svg, uno por archivo y con
+ * nombre semántico (`aviso.svg`, `cerrar.svg`…). Para añadir uno, se descarga de Flaticon y se deja
+ * en esa carpeta con su nombre: no hay que tocar código.
  */
-export type NombreIcono = keyof typeof uiconsRegular;
-export type SetIconos = 'uicons-bold' | 'uicons-medio' | 'uicons-regular';
-
-/** Peso que usa el sitio. */
-export const SET_POR_DEFECTO: SetIconos = 'uicons-medio';
+const archivos = import.meta.glob<string>('./svg/*.svg', { query: '?raw', import: 'default', eager: true });
 
 interface DatosIcono {
   readonly viewBox: string;
   readonly contenido: string;
 }
 
-/** Margen de la cuadrícula de 300: con 20 el glifo se dibuja al ~88 % de su caja. */
-const MARGEN = 20;
-const VIEWBOX = `${-MARGEN} ${-MARGEN} ${300 + MARGEN * 2} ${300 + MARGEN * 2}`;
+/** Margen alrededor del dibujo: con 7 % por lado el icono ocupa ~88 % de su caja. */
+const MARGEN = 0.07;
 
-/**
- * Uicons solo trae pesos fijos (Regular, Bold). El peso «medio» se consigue engordando Regular con
- * un trazo del mismo color: `stroke-width` 6 añade 3 unidades por cada lado del contorno.
- */
-function desdeUicons(paths: Record<NombreIcono, string>, trazo = 0): Record<NombreIcono, DatosIcono> {
-  const atributosTrazo = trazo
-    ? ` stroke="currentColor" stroke-width="${trazo}" stroke-linejoin="round"`
-    : '';
-  return Object.fromEntries(
-    Object.entries(paths).map(([nombre, d]) => [
-      nombre,
-      { viewBox: VIEWBOX, contenido: `<path d="${d}"${atributosTrazo}/>` },
-    ]),
-  ) as Record<NombreIcono, DatosIcono>;
+/** Se queda con el viewBox y el dibujo; quita la cabecera XML, ids y tamaños fijos del export. */
+function limpiar(svg: string): DatosIcono {
+  const [x = 0, y = 0, ancho = 24, alto = 24] = (/viewBox="([^"]+)"/.exec(svg)?.[1] ?? '0 0 24 24')
+    .split(/[\s,]+/)
+    .map(Number);
+  const m = ancho * MARGEN;
+  const contenido = svg
+    .replace(/^[\s\S]*?<svg[^>]*>/, '')
+    .replace(/<\/svg>\s*$/, '')
+    .replace(/\s(id|data-name)="[^"]*"/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return { viewBox: `${x - m} ${y - m} ${ancho + m * 2} ${alto + m * 2}`, contenido };
 }
 
-export const iconos: Record<SetIconos, Record<NombreIcono, DatosIcono>> = {
-  'uicons-bold': desdeUicons(uiconsBold),
-  'uicons-medio': desdeUicons(uiconsRegular, 6),
-  'uicons-regular': desdeUicons(uiconsRegular),
-};
+export const iconos = Object.fromEntries(
+  Object.entries(archivos).map(([ruta, svg]) => [/([^/]+)\.svg$/.exec(ruta)![1], limpiar(svg)]),
+) as Record<NombreIcono, DatosIcono>;
 
-export const NOMBRES_ICONOS = Object.keys(uiconsRegular) as NombreIcono[];
+export type NombreIcono =
+  | 'aviso'
+  | 'cerrar'
+  | 'consejo'
+  | 'error'
+  | 'externo'
+  | 'flecha'
+  | 'flecha-atras'
+  | 'info'
+  | 'luna'
+  | 'paleta'
+  | 'sol';
+
+export const NOMBRES_ICONOS = Object.keys(iconos).sort() as NombreIcono[];
