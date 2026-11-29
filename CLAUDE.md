@@ -27,8 +27,10 @@ docs/
 ```
 pnpm dev            # http://localhost:4321
 pnpm check          # el gate: astro check + prettier --check + build
+pnpm test:a11y      # axe en todas las páginas y temas (necesita `pnpm build` antes)
 pnpm format         # prettier --write .
 pnpm og             # regenera public/og.png (imagen para compartir) tras cambiar nombre o titular
+pnpm icons          # regenera favicon.ico y apple-touch-icon.png desde public/favicon.svg
 ```
 
 ## Reglas de este repo
@@ -36,6 +38,7 @@ pnpm og             # regenera public/og.png (imagen para compartir) tras cambia
 - **Los componentes solo usan tokens semánticos** (`bg-bg`, `text-muted`, `bg-accent`…), nunca
   colores de Tailwind (`bg-zinc-900`) ni valores sueltos. Si falta un token, se añade en
   `tokens.css` y se muestra en `/sistema`.
+- **Página nueva = añadirla a `tests/a11y.spec.ts`** para que axe la audite en el CI.
 - **Todo componente nuevo de `ui/` aparece en `/sistema`** con sus variantes y cuándo usarlo.
 - **Claro y oscuro siempre**: revisar los dos antes de dar algo por terminado.
 - **Cada página abre con `<PageHero>`** (cuadrícula de fondo; `size="lg"` en el inicio y la 404).

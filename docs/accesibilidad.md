@@ -38,7 +38,14 @@ axe de nuevo sobre las 6 páginas en los dos temas: **0 infracciones**.
 - La navbar se distingue del fondo por color (1,06:1 en claro, 1,14:1 en oscuro). No es un
   requisito WCAG (no transmite información), pero en claro la diferencia es sutil.
 
-## Cómo repetir la auditoría
+## Automatización (2026-11-29)
+
+`tests/a11y.spec.ts` pasa axe (WCAG 2.2 AA + buenas prácticas) en las 6 páginas y los dos temas
+contra el build de producción. Corre en cada push en el CI; en local: `pnpm build && pnpm test:a11y`.
+En su primera ejecución encontró dos problemas nuevos, ya corregidos: el enlace del logo con un
+nombre accesible distinto del texto visible y un enlace distinguible solo por el color.
+
+## Cómo repetir la auditoría a mano
 
 1. `pnpm add -D axe-core` (se quitó después para no dejar una dependencia sin uso).
 2. Con `pnpm dev` levantado, cargar `/node_modules/axe-core/axe.min.js` en cada página y ejecutar

@@ -26,9 +26,8 @@
 
 ## Preguntas para Santiago (bloquean contenido, no código)
 
-- [ ] **Titular, bajada y bio**: reescritos con tono profesional (`src/data/perfil.ts`,
-      `sobre-mi.astro`). ¿Te representan?
-- [ ] **Cards**: ¿se quedan las 4 variantes (básica, con acciones, con icono, con imagen)?
+- [x] **Titular, bajada y bio**: aprobados (2026-11-29).
+- [x] **Cards**: se quedan las 4 variantes.
 - [ ] **Foto o avatar**: de momento sin foto (Santiago la pasará más adelante).
 
 ## v1.1 · publicar
@@ -37,12 +36,13 @@
 - [x] CI (GitHub Actions) con `pnpm check`.
 - [x] Auditoría de accesibilidad con axe en claro y oscuro (`docs/accesibilidad.md`).
 - [x] Deploy en Cloudflare Pages: https://santiagoarielv.pages.dev (previews por rama).
-- [ ] Conectar dominio propio (`santiagoarielv.com.ar` ya está en la cuenta de Cloudflare).
+- [ ] Dominio propio: `santiagoarielv.com.ar` venció; queda para más adelante.
 - [x] Sección de experiencia (Zertify) en el inicio (`src/data/experiencia.ts`).
 - [x] Imagen para compartir (`public/og.png`, se regenera con `pnpm og`).
-- [ ] Favicon propio.
-- [ ] Lighthouse ≥ 95 en las cuatro categorías; anotar resultados en el caso de estudio.
-- [ ] Automatizar axe con Playwright en el CI.
+- [x] Favicon y logo «SV» propios (`public/favicon.svg`, `pnpm icons` genera .ico y el icono de iOS).
+- [x] Lighthouse (2026-11-29, build de producción, 3 páginas): móvil 99/100/100/100, escritorio
+      100/100/100/100 (rendimiento/accesibilidad/buenas prácticas/SEO). Anotado en el caso de estudio.
+- [x] axe con Playwright en el CI: 6 páginas × 2 temas (`pnpm test:a11y`).
 
 ## v1.2 · profundidad
 
