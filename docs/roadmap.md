@@ -28,11 +28,8 @@
 
 - [ ] **Titular, bajada y bio**: reescritos con tono profesional (`src/data/perfil.ts`,
       `sobre-mi.astro`). ¿Te representan?
-- [ ] **Experiencia**: datos de cada puesto (empresa, rol, fechas, qué hiciste y qué se puede
-      contar públicamente).
 - [ ] **Cards**: ¿se quedan las 4 variantes (básica, con acciones, con icono, con imagen)?
-- [ ] **Foto o avatar**: ¿sí o no?
-- [ ] **Contacto**: ¿solo LinkedIn y GitHub, o también email?
+- [ ] **Foto o avatar**: de momento sin foto (Santiago la pasará más adelante).
 
 ## v1.1 · publicar
 
@@ -41,8 +38,9 @@
 - [x] Auditoría de accesibilidad con axe en claro y oscuro (`docs/accesibilidad.md`).
 - [x] Deploy en Cloudflare Pages: https://santiagoarielv.pages.dev (previews por rama).
 - [ ] Conectar dominio propio (`santiagoarielv.com.ar` ya está en la cuenta de Cloudflare).
-- [ ] Sección de experiencia.
-- [ ] Imagen Open Graph y favicon propios.
+- [x] Sección de experiencia (Zertify) en el inicio (`src/data/experiencia.ts`).
+- [x] Imagen para compartir (`public/og.png`, se regenera con `pnpm og`).
+- [ ] Favicon propio.
 - [ ] Lighthouse ≥ 95 en las cuatro categorías; anotar resultados en el caso de estudio.
 - [ ] Automatizar axe con Playwright en el CI.
 

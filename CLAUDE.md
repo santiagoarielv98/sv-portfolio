@@ -14,7 +14,7 @@ src/
 ├── components/            piezas del sitio: Header, Footer, PageHero, ThemeToggle, ProjectCard, BaseHead
 ├── layouts/               BaseLayout
 ├── content/proyectos/     casos de estudio en MDX (schema en src/content.config.ts)
-├── data/                  perfil.ts (datos personales) · laboratorio.ts (proyectos planificados)
+├── data/                  perfil.ts · experiencia.ts · laboratorio.ts (proyectos planificados)
 ├── lib/                   helpers de contenido
 └── pages/                 inicio · proyectos · proyectos/[id] · sistema · sobre-mi · 404
 docs/
@@ -28,6 +28,7 @@ docs/
 pnpm dev            # http://localhost:4321
 pnpm check          # el gate: astro check + prettier --check + build
 pnpm format         # prettier --write .
+pnpm og             # regenera public/og.png (imagen para compartir) tras cambiar nombre o titular
 ```
 
 ## Reglas de este repo
