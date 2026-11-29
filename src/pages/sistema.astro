@@ -7,7 +7,6 @@ import Badge from '../components/ui/Badge.astro';
 import Card from '../components/ui/Card.astro';
 import Callout from '../components/ui/Callout.astro';
 import Icon from '../components/ui/Icon.astro';
-import IconSwitcher from '../components/IconSwitcher.astro';
 import { NOMBRES_ICONOS, type SetIconos } from '../components/ui/icons';
 
 const colores = [
@@ -63,17 +62,13 @@ const elevaciones = [
 ];
 
 const sets: { id: SetIconos; nombre: string; detalle: string }[] = [
-  { id: 'phosphor', nombre: 'Phosphor · Bold', detalle: 'Licencia MIT, sin atribución. SVG por icono.' },
+  { id: 'uicons-bold', nombre: 'Bold', detalle: 'Peso original más grueso de Uicons.' },
   {
-    id: 'uicons-bold-reducido',
-    nombre: 'Uicons · Bold Rounded al 88 %',
-    detalle: 'Mismo trazo grueso, icono algo más pequeño dentro de su caja. Flaticon: requiere atribución.',
+    id: 'uicons-medio',
+    nombre: 'Medio · el del sitio',
+    detalle: 'Regular engordado con un trazo de 6 unidades.',
   },
-  {
-    id: 'uicons-regular',
-    nombre: 'Uicons · Regular Rounded',
-    detalle: 'El peso intermedio de Flaticon: trazo más fino que Bold. Requiere atribución.',
-  },
+  { id: 'uicons-regular', nombre: 'Regular', detalle: 'Peso original más fino de Uicons.' },
 ];
 ---
 
@@ -167,14 +162,15 @@ const sets: { id: SetIconos; nombre: string; detalle: string }[] = [
     <!-- Iconos -->
     <section class="mt-16" aria-labelledby="iconos">
       <h2 id="iconos" class="mb-2 text-xl font-semibold">
-        Iconos · comparación
+        Iconos
       </h2>
       <p class="mb-6 text-sm text-muted">
-        Temporal: los mismos iconos en las tres variantes candidatas. Con el selector, toda la interfaz
-        (avisos, tarjetas, botón de tema) usa la librería elegida.
+        <a class="text-accent-text underline" href="https://www.flaticon.com/uicons">
+          Uicons
+        </a>{' '}
+        de Flaticon, variante Rounded al 88 % de su caja. Uicons solo trae pesos fijos, así que el del sitio
+        es un punto medio propio. El crédito que pide su licencia está en el pie.
       </p>
-      <IconSwitcher />
-      <div class="mt-6"></div>
       <div class="grid gap-4 lg:grid-cols-3">
         {sets.map(({ id, nombre, detalle }) => (
           <Card>
@@ -281,19 +277,16 @@ const sets: { id: SetIconos; nombre: string; detalle: string }[] = [
             </a>
           </Card>
 
-          <Card padding="none">
-            <div class="flex items-center justify-between gap-3 px-6 py-4">
-              <p class="font-semibold text-fg">Con cabecera y pie</p>
-              <Badge tone="success">Activo</Badge>
-            </div>
-            <div class="border-y border-border px-6 py-4 text-sm text-muted">
-              El cuerpo va separado por líneas: aquí el borde sí separa zonas distintas.
-            </div>
-            <div class="flex justify-end gap-2 bg-surface px-6 py-3">
-              <Button variant="ghost" size="sm">
-                Cancelar
+          <Card>
+            <p class="font-semibold text-fg">Con acciones</p>
+            <p class="mt-1 text-sm text-muted">
+              La básica con botones al final. Sin fondo ni línea de pie: el espacio basta para separar.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <Button size="sm">Ver proyecto</Button>
+              <Button size="sm" variant="ghost">
+                Código
               </Button>
-              <Button size="sm">Guardar</Button>
             </div>
           </Card>
 
