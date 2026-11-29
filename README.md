@@ -2,6 +2,8 @@
 
 Mi portfolio y el sistema de diseño que lo sostiene. Construido con Astro, Tailwind CSS 4 y MDX.
 
+**En línea:** https://santiagoarielv.pages.dev
+
 - **Casos de estudio**: cada proyecto con su problema, arquitectura, decisiones y lo que salió mal.
 - **Sistema de diseño**: tokens en dos niveles, temas claro/oscuro con `light-dark()`, componentes
   con variantes en cva e iconos con astro-icon. Cumple WCAG AA. Se puede ver en `/sistema`.

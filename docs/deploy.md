@@ -3,6 +3,11 @@
 > Runbook. Los nombres exactos de los menús pueden cambiar; si algo no coincide, manda el panel
 > de Cloudflare y se corrige este documento.
 
+## Estado
+
+Publicado el 2026-11-28 en **https://santiagoarielv.pages.dev** (proyecto Pages `santiagoarielv`,
+rama de producción `main`, build `pnpm build`, salida `dist`, variable `NODE_VERSION=24`).
+
 ## Primera vez (lo hace Santiago: requiere su cuenta)
 
 1. En el panel de Cloudflare: **Workers & Pages → Crear → Importar un repositorio** y conectar

@@ -39,7 +39,8 @@
 - [x] Repo en GitHub (`santiagoarielv98/sv-portfolio`, público).
 - [x] CI (GitHub Actions) con `pnpm check`.
 - [x] Auditoría de accesibilidad con axe en claro y oscuro (`docs/accesibilidad.md`).
-- [ ] Deploy en Cloudflare con previews por rama (`docs/deploy.md`) y `site` actualizado.
+- [x] Deploy en Cloudflare Pages: https://santiagoarielv.pages.dev (previews por rama).
+- [ ] Conectar dominio propio (`santiagoarielv.com.ar` ya está en la cuenta de Cloudflare).
 - [ ] Sección de experiencia.
 - [ ] Imagen Open Graph y favicon propios.
 - [ ] Lighthouse ≥ 95 en las cuatro categorías; anotar resultados en el caso de estudio.
