@@ -5,7 +5,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Container from '../../components/ui/Container.astro';
 import Badge from '../../components/ui/Badge.astro';
 import Button from '../../components/ui/Button.astro';
-import { ETIQUETA_ESTADO, formatearFecha, getProyectos, type Proyecto } from '../../lib/proyectos';
+import {
+  ETIQUETA_ESTADO,
+  TONO_ESTADO,
+  formatearFecha,
+  getProyectos,
+  type Proyecto,
+} from '../../lib/proyectos';
 
 export const getStaticPaths = (async () => {
   const proyectos = await getProyectos();
@@ -29,7 +35,7 @@ const { Content } = await render(proyecto);
 
     <header class="mt-6 max-w-3xl">
       <div class="mb-4 flex flex-wrap items-center gap-2">
-        <Badge tone={estado === 'publicado' ? 'accent' : 'neutral'}>{ETIQUETA_ESTADO[estado]}</Badge>
+        <Badge tone={TONO_ESTADO[estado]}>{ETIQUETA_ESTADO[estado]}</Badge>
         <span class="font-mono text-xs text-subtle">{formatearFecha(fecha)}</span>
       </div>
       <h1 class="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{titulo}</h1>
@@ -67,11 +73,9 @@ const { Content } = await render(proyecto);
         </div>
         <div>
           <p class="mb-2 font-mono text-xs tracking-widest text-subtle uppercase">Stack</p>
-          <ul class="flex flex-wrap gap-1.5">
+          <ul class="space-y-1 font-mono text-sm text-muted">
             {stack.map((s) => (
-              <li>
-                <Badge>{s}</Badge>
-              </li>
+              <li>{s}</li>
             ))}
           </ul>
         </div>

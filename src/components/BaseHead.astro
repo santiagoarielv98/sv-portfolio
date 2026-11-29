@@ -36,8 +36,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   try {
     const theme = localStorage.getItem('theme');
     if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-    // Temporal: propuesta de sombra elegida en /sistema.
-    const shadow = localStorage.getItem('shadow');
-    if (shadow === 'relieve' || shadow === 'solida') document.documentElement.dataset.shadow = shadow;
+    // Temporal: librería de iconos elegida en /sistema.
+    const icons = localStorage.getItem('icons');
+    if (icons === 'uicons-bold-reducido' || icons === 'uicons-regular')
+      document.documentElement.dataset.icons = icons;
   } catch {}
 </script>

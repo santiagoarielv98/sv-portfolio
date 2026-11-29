@@ -3,24 +3,38 @@ import { iconos, type NombreIcono, type SetIconos } from './icons';
 
 interface Props {
   name: NombreIcono;
-  /** Temporal mientras se comparan librerías en /sistema. */
+  /** Fuerza una librería (solo para la comparación de /sistema). Sin él, manda el selector. */
   set?: SetIconos;
   class?: string;
   /** Texto para lectores de pantalla. Sin él, el icono es decorativo. */
   label?: string;
 }
 
-const { name, set = 'phosphor', class: className, label } = Astro.props;
-const { viewBox, contenido } = iconos[set][name];
+const { name, set, class: className, label } = Astro.props;
+
+/*
+ * TEMPORAL mientras se elige librería: sin `set`, se pintan las tres variantes y el CSS de
+ * global.css muestra solo la elegida en /sistema (html[data-icons]). Al decidir, queda una.
+ */
+const variantes = (set ? [set] : (Object.keys(iconos) as SetIconos[])).map((id) => ({
+  id,
+  ...iconos[id][name],
+}));
 ---
 
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  viewBox={viewBox}
-  fill="currentColor"
-  class:list={['shrink-0', className]}
+<span
+  class:list={['inline-grid shrink-0 place-items-center', className]}
   role={label ? 'img' : undefined}
   aria-label={label}
   aria-hidden={label ? undefined : 'true'}
-  set:html={contenido}
-/>
+>
+  {variantes.map(({ id, viewBox, contenido }) => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox={viewBox}
+      fill="currentColor"
+      class:list={['size-full', !set && `icon-set icon-set-${id}`]}
+      set:html={contenido}
+    />
+  ))}
+</span>

@@ -63,7 +63,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 
@@ -133,6 +133,9 @@
     padding: 1rem 1.25rem;
     overflow-x: auto;
   }
+  .prose pre span {
+    color: light-dark(var(--shiki-light), var(--shiki-dark));
+  }
   .prose pre code {
     background: none;
     border: 0;
@@ -155,4 +158,11 @@
     padding: 0.5rem 0.75rem 0.5rem 0;
     text-align: left;
   }
+}
+
+/* TEMPORAL: comparación de librerías de iconos (selector en /sistema). Por defecto, Phosphor. */
+:root:not([data-icons]) .icon-set:not(.icon-set-phosphor),
+:root[data-icons='uicons-bold-reducido'] .icon-set:not(.icon-set-uicons-bold-reducido),
+:root[data-icons='uicons-regular'] .icon-set:not(.icon-set-uicons-regular) {
+  display: none;
 }

@@ -1,15 +1,14 @@
 ---
-type Tone = 'neutral' | 'accent' | 'secondary' | 'success' | 'warning' | 'danger';
+export type Tone = 'accent' | 'secondary' | 'success' | 'warning' | 'danger';
 
 interface Props {
   tone?: Tone;
   class?: string;
 }
 
-const { tone = 'neutral', class: className } = Astro.props;
+const { tone = 'accent', class: className } = Astro.props;
 
 const tones: Record<Tone, string> = {
-  neutral: 'bg-surface text-muted',
   accent: 'bg-accent-soft text-accent-soft-fg',
   secondary: 'bg-secondary-soft text-secondary-soft-fg',
   success: 'bg-success-soft text-success-soft-fg',

@@ -1,0 +1,43 @@
+---
+/**
+ * Temporal: cambia la librería de iconos en toda la web para verla en contexto. Se borra al
+ * elegir una (docs/roadmap.md).
+ */
+const opciones = [
+  { id: 'phosphor', nombre: 'Phosphor Bold' },
+  { id: 'uicons-bold-reducido', nombre: 'Uicons Bold 88 %' },
+  { id: 'uicons-regular', nombre: 'Uicons Regular' },
+];
+---
+
+<div class="rounded-lg bg-surface p-4">
+  <p class="mb-3 font-mono text-xs tracking-widest text-subtle uppercase">
+    Iconos de la interfaz · se aplica a toda la web
+  </p>
+  <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Librería de iconos">
+    {opciones.map((o) => (
+      <label class="flex cursor-pointer items-center gap-2 rounded-md bg-elevated px-3 py-2 text-sm font-medium text-fg shadow-xs has-checked:bg-accent-soft has-checked:text-accent-soft-fg">
+        <input type="radio" name="icons" value={o.id} class="accent-(--accent)" />
+        {o.nombre}
+      </label>
+    ))}
+  </div>
+</div>
+
+<script>
+  const raiz = document.documentElement;
+  const actual = raiz.dataset.icons ?? 'phosphor';
+
+  for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="icons"]')) {
+    radio.checked = radio.value === actual;
+    radio.addEventListener('change', () => {
+      if (radio.value === 'phosphor') delete raiz.dataset.icons;
+      else raiz.dataset.icons = radio.value;
+      try {
+        localStorage.setItem('icons', radio.value);
+      } catch {
+        // Sin almacenamiento: la elección dura hasta recargar.
+      }
+    });
+  }
+</script>

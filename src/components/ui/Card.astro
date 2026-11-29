@@ -1,11 +1,13 @@
 ---
 interface Props {
+  /** `none` para contenidos a sangre (imagen arriba, cabecera y pie con su propio relleno). */
+  padding?: 'md' | 'none';
   class?: string;
 }
 
-const { class: className } = Astro.props;
+const { padding = 'md', class: className } = Astro.props;
 ---
 
-<div class:list={['rounded-lg bg-elevated p-6 shadow-sm', className]}>
+<div class:list={['overflow-hidden rounded-lg bg-elevated shadow-sm', padding === 'md' && 'p-6', className]}>
   <slot />
 </div>

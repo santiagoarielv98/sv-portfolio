@@ -7,8 +7,8 @@ import Badge from '../components/ui/Badge.astro';
 import Card from '../components/ui/Card.astro';
 import Callout from '../components/ui/Callout.astro';
 import Icon from '../components/ui/Icon.astro';
+import IconSwitcher from '../components/IconSwitcher.astro';
 import { NOMBRES_ICONOS, type SetIconos } from '../components/ui/icons';
-import ShadowSwitcher from '../components/ShadowSwitcher.astro';
 
 const colores = [
   { token: '--bg', uso: 'Fondo de página' },
@@ -152,7 +152,6 @@ const sets: { id: SetIconos; nombre: string; detalle: string }[] = [
         sombra casi no se ve: la elevación la marca sobre todo el fondo{' '}
         <code class="font-mono text-xs">--elevated</code>, más claro.
       </p>
-      <ShadowSwitcher />
       <ul class="mt-8 grid grid-cols-2 gap-6 lg:grid-cols-4">
         {elevaciones.map(({ token, clase, uso }) => (
           <li>
@@ -171,8 +170,11 @@ const sets: { id: SetIconos; nombre: string; detalle: string }[] = [
         Iconos · comparación
       </h2>
       <p class="mb-6 text-sm text-muted">
-        Temporal: los mismos iconos en las tres variantes candidatas. El sitio usa hoy Phosphor Bold.
+        Temporal: los mismos iconos en las tres variantes candidatas. Con el selector, toda la interfaz
+        (avisos, tarjetas, botón de tema) usa la librería elegida.
       </p>
+      <IconSwitcher />
+      <div class="mt-6"></div>
       <div class="grid gap-4 lg:grid-cols-3">
         {sets.map(({ id, nombre, detalle }) => (
           <Card>
@@ -219,7 +221,6 @@ const sets: { id: SetIconos; nombre: string; detalle: string }[] = [
       <div>
         <h3 class="mb-3 font-mono text-sm text-muted">Badge</h3>
         <Card class="flex flex-wrap items-center gap-2">
-          <Badge>neutral</Badge>
           <Badge tone="accent">accent</Badge>
           <Badge tone="secondary">secondary</Badge>
           <Badge tone="success">success</Badge>
@@ -257,16 +258,59 @@ const sets: { id: SetIconos; nombre: string; detalle: string }[] = [
 
       <div>
         <h3 class="mb-3 font-mono text-sm text-muted">Card</h3>
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="grid items-start gap-4 md:grid-cols-2">
           <Card>
-            <p class="font-semibold">Elevación con sombra</p>
-            <p class="mt-1 text-sm text-muted">Sin borde: la sombra separa la tarjeta del fondo.</p>
-          </Card>
-          <Card>
-            <p class="font-semibold">Sin animación</p>
+            <p class="font-semibold text-fg">Básica</p>
             <p class="mt-1 text-sm text-muted">
-              Las tarjetas no reaccionan al hover; el enlace sí cambia de color.
+              Contenedor con sombra <code class="font-mono text-xs">sm</code>, sin borde. Agrupa contenido
+              relacionado.
             </p>
+          </Card>
+
+          <Card>
+            <span class="grid size-10 place-items-center rounded-md bg-accent-soft text-accent-soft-fg">
+              <Icon name="consejo" class="size-5" />
+            </span>
+            <p class="mt-4 font-semibold text-fg">Con icono</p>
+            <p class="mt-1 text-sm text-muted">Para listas de características o servicios.</p>
+            <a
+              href="#componentes"
+              class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent-text"
+            >
+              Ver más <Icon name="flecha" class="size-4" />
+            </a>
+          </Card>
+
+          <Card padding="none">
+            <div class="flex items-center justify-between gap-3 px-6 py-4">
+              <p class="font-semibold text-fg">Con cabecera y pie</p>
+              <Badge tone="success">Activo</Badge>
+            </div>
+            <div class="border-y border-border px-6 py-4 text-sm text-muted">
+              El cuerpo va separado por líneas: aquí el borde sí separa zonas distintas.
+            </div>
+            <div class="flex justify-end gap-2 bg-surface px-6 py-3">
+              <Button variant="ghost" size="sm">
+                Cancelar
+              </Button>
+              <Button size="sm">Guardar</Button>
+            </div>
+          </Card>
+
+          <Card padding="none">
+            <div class="grid aspect-[16/7] place-items-center bg-linear-to-br from-accent-soft to-secondary-soft text-accent-soft-fg">
+              <span class="font-mono text-xs">zona de imagen · 16:7</span>
+            </div>
+            <div class="p-6">
+              <div class="flex gap-1.5">
+                <Badge>Astro</Badge>
+                <Badge tone="secondary">tokens</Badge>
+              </div>
+              <p class="mt-3 font-semibold text-fg">Con imagen</p>
+              <p class="mt-1 text-sm text-muted">
+                Para proyectos y artículos. La imagen va a sangre, sin relleno.
+              </p>
+            </div>
           </Card>
         </div>
       </div>

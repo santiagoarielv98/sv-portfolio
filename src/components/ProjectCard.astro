@@ -2,35 +2,38 @@
 import Icon from './ui/Icon.astro';
 import Badge from './ui/Badge.astro';
 import Card from './ui/Card.astro';
-import { ETIQUETA_ESTADO, type Proyecto } from '../lib/proyectos';
+import { ETIQUETA_ESTADO, TONO_ESTADO, type Proyecto } from '../lib/proyectos';
 
 interface Props {
   proyecto: Proyecto;
+  /** Nivel del título según la página: h2 bajo el h1 de /proyectos, h3 dentro de una sección. */
+  nivel?: 'h2' | 'h3';
 }
 
-const { proyecto } = Astro.props;
+const { proyecto, nivel: Titulo = 'h3' } = Astro.props;
 const { titulo, resumen, estado, stack, conceptos } = proyecto.data;
 ---
 
 <a href={`/proyectos/${proyecto.id}/`} class="group block rounded-lg">
   <Card class="flex h-full flex-col">
     <div class="mb-4 flex items-center justify-between gap-3">
-      <Badge tone={estado === 'publicado' ? 'accent' : 'neutral'}>{ETIQUETA_ESTADO[estado]}</Badge>
+      <Badge tone={TONO_ESTADO[estado]}>{ETIQUETA_ESTADO[estado]}</Badge>
       <Icon name="flecha" class="size-4 text-subtle group-hover:text-accent-text" />
     </div>
-    <h3 class="text-lg font-semibold tracking-tight text-fg group-hover:text-accent-text">{titulo}</h3>
+    <Titulo class="text-lg font-semibold tracking-tight text-fg group-hover:text-accent-text">
+      {titulo}
+    </Titulo>
     <p class="mt-2 text-sm text-pretty text-muted">{resumen}</p>
-    <ul class="mt-5 flex flex-wrap gap-1.5 pt-1" aria-label="Conceptos y stack">
-      {conceptos.slice(0, 3).map((item) => (
+    <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Conceptos">
+      {conceptos.slice(0, 4).map((item) => (
         <li>
           <Badge tone="secondary">{item}</Badge>
         </li>
       ))}
-      {stack.slice(0, 3).map((item) => (
-        <li>
-          <Badge>{item}</Badge>
-        </li>
-      ))}
     </ul>
+    <p class="mt-auto pt-4 font-mono text-xs text-muted">
+      <span class="sr-only">Stack: </span>
+      {stack.join(' · ')}
+    </p>
   </Card>
 </a>
