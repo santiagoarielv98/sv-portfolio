@@ -8,6 +8,8 @@ import PageHero from '../components/PageHero.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { perfil } from '../data/perfil';
 import { laboratorio } from '../data/laboratorio';
+import { experiencia } from '../data/experiencia';
+import Card from '../components/ui/Card.astro';
 import { getProyectos } from '../lib/proyectos';
 
 const proyectos = await getProyectos();
@@ -82,6 +84,46 @@ const stack = [
             </li>
           ))}
         </ul>
+      </div>
+    </Container>
+  </section>
+
+  <section class="pb-20">
+    <Container>
+      <SectionHeading eyebrow="Experiencia" title="Dónde trabajo" />
+      <div class="space-y-4">
+        {experiencia.map((puesto) => (
+          <Card>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="text-lg font-semibold tracking-tight text-fg">
+                {puesto.rol} ·{' '}
+                {puesto.url ? (
+                  <a
+                    class="text-accent-text hover:underline"
+                    href={puesto.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {puesto.empresa}
+                  </a>
+                ) : (
+                  puesto.empresa
+                )}
+              </h3>
+              <p class="font-mono text-xs text-subtle">{puesto.periodo}</p>
+            </div>
+            <p class="mt-2 text-sm text-pretty text-muted">{puesto.resumen}</p>
+            <ul class="mt-4 list-disc space-y-1.5 pl-5 text-sm text-fg/85 marker:text-accent-text">
+              {puesto.logros.map((logro) => (
+                <li>{logro}</li>
+              ))}
+            </ul>
+            <p class="mt-4 font-mono text-xs text-muted">
+              <span class="sr-only">Stack: </span>
+              {puesto.stack.join(' · ')}
+            </p>
+          </Card>
+        ))}
       </div>
     </Container>
   </section>
