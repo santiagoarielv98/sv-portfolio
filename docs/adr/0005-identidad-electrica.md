@@ -23,8 +23,10 @@ selector temporal en `/sistema`. Santiago eligió C y pidió ajustes.
 - **Iconos**: componente propio `<Icon>` con nombres semánticos. Librería en comparación (Phosphor
   Bold o Flaticon Uicons Bold Rounded); Lucide descartado por trazo demasiado fino.
 - **Navbar** sólida (`--elevated`), sin borde ni transparencia.
-- **Elevación**: escala de 4 niveles (`--shadow-xs/sm/md/lg`) con estilo «Nítida» (capas cortas);
-  dos variantes en comparación (Relieve, Sólida).
+- **Elevación**: escala de 4 niveles (`--shadow-xs/sm/md/lg`) con estilo «Nítida» (capas cortas).
+  Se descartaron Suave, Teñida, Relieve y Sólida tras compararlas en la web.
+- **Accesibilidad**: grises de texto y anillo de foco ajustados a WCAG AA en los dos temas
+  (`docs/accesibilidad.md`). Badges sin variante neutra: el stack se muestra como texto.
 - **Estados**: éxito (verde), aviso (ámbar) y error (rojo), cada uno con fondo suave y texto
   legible en los dos temas; `--danger` para texto y bordes de error en formularios.
 

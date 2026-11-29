@@ -41,6 +41,8 @@ pnpm format         # prettier --write .
   (para eso `text-accent-text`). Secundario (cian) solo en fondos suaves.
 - **Iconos solo con `<Icon name="…" />`** (`src/components/ui/Icon.astro`), con nombres semánticos
   (`aviso`, `cerrar`…) definidos en `src/components/ui/icons/`. Para un icono nuevo, se añade ahí.
+- **Accesibilidad AA** (`docs/accesibilidad.md`): `text-subtle` y `text-muted` ya cumplen 4,5:1;
+  no crear grises nuevos para texto sin medirlos. El foco usa `--focus`, nunca `--accent`.
 - **Bordes solo para separar** (pie, filas de una lista, bloque de metadatos en móvil). Nunca para
   contornear tarjetas, badges, avisos ni la navbar.
 - **Cero JavaScript por defecto.** React solo como isla y solo si hay interactividad real (ADR 0002).
