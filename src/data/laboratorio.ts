@@ -11,18 +11,18 @@ export interface IdeaDeProyecto {
 
 export const laboratorio: readonly IdeaDeProyecto[] = [
   {
-    nombre: 'jobrunner',
-    descripcion: 'Procesamiento de trabajos en segundo plano con colas, reintentos y panel en tiempo real.',
-    conceptos: ['colas', 'reintentos', 'DLQ', 'idempotencia'],
+    nombre: 'Acortador con analíticas',
+    descripcion: 'Enlaces cortos con analíticas de tráfico y rendimiento medido con pruebas de carga.',
+    conceptos: ['caché', 'rate limiting', 'agregación', 'pruebas de carga'],
   },
   {
-    nombre: 'event-shop',
-    descripcion: 'Comercio orientado a eventos: pedidos, pagos y stock desacoplados.',
-    conceptos: ['event-driven', 'outbox', 'sagas', 'OpenTelemetry'],
+    nombre: 'Simulador de delivery',
+    descripcion: 'Pedidos y repartidores simulados que se coordinan por eventos, en un mapa en tiempo real.',
+    conceptos: ['eventos', 'máquinas de estado', 'tiempo real'],
   },
   {
-    nombre: 'jobrunner en AWS',
-    descripcion: 'Despliegue en AWS con infraestructura como código y CI/CD.',
-    conceptos: ['Terraform', 'ECS', 'CI/CD con OIDC', 'alarmas'],
+    nombre: 'Monitor de disponibilidad',
+    descripcion: 'Chequeos programados con alertas, desplegado en AWS con infraestructura como código.',
+    conceptos: ['colas', 'workers', 'Terraform', 'alarmas'],
   },
 ];
