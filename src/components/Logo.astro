@@ -1,0 +1,21 @@
+---
+/**
+ * Logo «SV». Mismo dibujo que public/favicon.svg, pero con los tokens del tema para que
+ * acompañe al conmutador claro/oscuro.
+ */
+import { cn } from '../lib/cn';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg viewBox="0 0 64 64" class={cn('size-8 shrink-0', className)} aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="var(--accent)"></rect>
+  <g fill="none" stroke="var(--accent-fg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28.5 22.5C27 19.6 24.3 18 20.8 18C16.2 18 13 20.6 13 24.6C13 33.2 29.5 30.6 29.5 39.4C29.5 43.4 26.2 46 21.2 46C17.4 46 14.3 44.4 12.5 41.4"></path>
+    <path d="M35.5 18L43.75 46L52 18"></path>
+  </g>
+</svg>

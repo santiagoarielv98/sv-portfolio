@@ -24,6 +24,14 @@ const c = {
 
 const h = (type, style, children) => ({ type, props: { style, children } });
 
+// El logo (public/favicon.svg) rasterizado: satori lo incrusta como imagen.
+const logoSvg = await readFile(new URL('../public/favicon.svg', import.meta.url), 'utf8');
+const logoPng = new Resvg(logoSvg, { fitTo: { mode: 'width', value: 112 } }).render().asPng();
+const logo = {
+  type: 'img',
+  props: { src: `data:image/png;base64,${logoPng.toString('base64')}`, width: 56, height: 56 },
+};
+
 const stack = ['TypeScript', 'React', 'Next.js', 'NestJS', 'PostgreSQL'];
 
 const arbol = h(
@@ -45,23 +53,7 @@ const arbol = h(
   },
   [
     h('div', { display: 'flex', alignItems: 'center', gap: '16px' }, [
-      h(
-        'div',
-        {
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: '56px',
-          height: '56px',
-          borderRadius: '14px',
-          backgroundColor: c.accent,
-          color: c.accentFg,
-          fontFamily: 'Space Grotesk',
-          fontSize: '24px',
-          fontWeight: 700,
-        },
-        'sv',
-      ),
+      logo,
       h('div', { fontSize: '26px', color: c.muted }, 'santiagoarielv.pages.dev'),
     ]),
     h('div', { display: 'flex', flexDirection: 'column', gap: '18px' }, [

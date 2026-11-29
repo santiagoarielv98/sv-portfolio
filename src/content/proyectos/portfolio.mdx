@@ -70,15 +70,18 @@ era código que mantener; lo sustituí por astro-icon, que además optimiza y re
 
 ## Cómo sé que funciona
 
-- Cada push pasa en CI tipos (`astro check`), formato y build, y Cloudflare Pages lo despliega.
+- Cada push pasa en CI tipos, formato, build y axe (6 páginas × 2 temas); después Cloudflare Pages lo
+  despliega.
 - axe: 0 infracciones WCAG 2.2 AA en las seis páginas, en claro y en oscuro.
+- Lighthouse: 99-100 en rendimiento y 100 en accesibilidad, buenas prácticas y SEO, en móvil y
+  escritorio (LCP 1,7 s en móvil simulado, 0,4 s en escritorio).
 - Navegación completa con teclado y foco visible.
-- Pendiente: Lighthouse y prueba con lector de pantalla.
+- Pendiente: prueba con lector de pantalla.
 
 ## Qué cambiaría
 
 Automatizaría la auditoría de accesibilidad en el CI desde el primer día: hecha a mano, los
-problemas aparecieron tarde. Y buscaría una librería antes de escribir infraestructura propia.
+problemas aparecieron tarde (al automatizarla encontró dos más). Y buscaría una librería antes de escribir infraestructura propia.
 
 ## Cómo lo construí
 

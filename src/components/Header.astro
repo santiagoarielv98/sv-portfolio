@@ -1,6 +1,7 @@
 ---
 import Container from './ui/Container.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import Logo from './Logo.astro';
 import { perfil } from '../data/perfil';
 
 const enlaces = [
@@ -14,14 +15,10 @@ const esActual = (href: string) => actual === href || actual.startsWith(href);
 
 <header class="sticky top-0 z-20 bg-elevated">
   <Container class="flex h-14 items-center justify-between gap-4">
-    <a href="/" class="group flex items-center gap-2 font-semibold tracking-tight">
-      <span
-        class="grid size-7 place-items-center rounded-sm bg-accent font-mono text-xs text-accent-fg"
-        aria-hidden="true"
-      >
-        sv
-      </span>
-      <span class="hidden sm:inline">{perfil.nombreCorto}</span>
+    <a href="/" class="group flex items-center gap-2.5 font-semibold tracking-tight">
+      <Logo />
+      <!-- En móvil el nombre se oculta a la vista pero sigue siendo el nombre accesible del enlace. -->
+      <span class="sr-only sm:not-sr-only">{perfil.nombreCorto}</span>
     </a>
     <nav aria-label="Principal" class="flex items-center gap-1">
       {enlaces.map(({ href, texto }) => (
