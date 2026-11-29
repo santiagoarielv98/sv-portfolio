@@ -27,22 +27,6 @@ const flujo = [
     texto: 'Las elecciones importantes quedan en ADRs con las alternativas descartadas y cuándo revisarlas.',
   },
 ];
-
-const usoIA = [
-  {
-    titulo: 'Contexto antes que prompts',
-    texto:
-      'Cada proyecto tiene sus reglas escritas (arquitectura, convenciones, cómo se prueba) para que la IA trabaje como el resto del código.',
-  },
-  {
-    titulo: 'Lo mecánico, delegado',
-    texto: 'Boilerplate, pruebas repetitivas y refactors. El tiempo que libero va a diseño y revisión.',
-  },
-  {
-    titulo: 'Cada cambio, revisado',
-    texto: 'Leo y pruebo todo lo que genera antes de integrarlo, igual que el código de un compañero.',
-  },
-];
 ---
 
 <BaseLayout title="Sobre mí" description={`Quién es ${perfil.nombre} y cómo trabaja.`}>
@@ -81,21 +65,6 @@ const usoIA = [
           </li>
         ))}
       </ol>
-    </section>
-
-    <section id="ia" class="mt-16 scroll-mt-24">
-      <h2 class="mb-2 text-2xl font-semibold tracking-tight">Cómo uso la IA</h2>
-      <p class="mb-6 text-muted">
-        Trabajo con Claude Code a diario. Me hace más rápido; el diseño y las decisiones siguen siendo míos.
-      </p>
-      <ul class="space-y-6">
-        {usoIA.map((punto) => (
-          <li>
-            <h3 class="font-semibold text-fg">{punto.titulo}</h3>
-            <p class="mt-1 text-sm text-muted">{punto.texto}</p>
-          </li>
-        ))}
-      </ul>
     </section>
 
     <section class="mt-16">
