@@ -1,0 +1,106 @@
+---
+titulo: Acortador de enlaces con analíticas
+resumen: Un acortador al estilo de bit.ly con API documentada, conteo de clics correcto con visitas simultáneas y despliegue continuo. Versión 1 de un proyecto pensado para medir y optimizar con números.
+estado: en-curso
+fecha: 2026-11-29
+stack: [TypeScript, Hono, React, PostgreSQL, Drizzle, Docker, Render]
+conceptos: [diseño de API, redirecciones HTTP, índices, concurrencia, arquitectura hexagonal]
+repo: https://github.com/santiagoarielv98/sv-cortito
+demo: https://sv-cortito.onrender.com
+destacado: false
+---
+
+## El problema
+
+Un acortador convierte una URL larga en `sv-cortito.onrender.com/x7kA9b2`, redirige a quien lo
+abre y cuenta el clic. A secas es un ejercicio de tutorial; lo elegí porque esconde problemas
+reales de backend: generar identificadores únicos que nadie pueda adivinar, no perder clics cuando
+llegan muchos a la vez y elegir bien el código HTTP de la redirección. Es mi primer proyecto
+backend del portfolio y crece por versiones: esta v1 lo deja funcionando y publicado; las
+siguientes añaden analíticas, caché y pruebas de carga con resultados medidos.
+
+Puedes probar una redirección en [/portfolio](https://sv-cortito.onrender.com/portfolio), que lleva
+a esta web.
+
+## Restricciones
+
+- Coste cero: corre en los planes gratuitos de Render y Neon. La primera visita tras un rato sin
+  uso tarda alrededor de un minuto, porque el servicio se duerme.
+- Sin cuentas de usuario: crear y listar enlaces exige una clave de administración; seguir un
+  enlace es público. Así la demo no se puede usar para repartir enlaces de phishing.
+- Fuera de la v1, a propósito: analíticas por país y dispositivo, caché, rate limiting y pruebas
+  de carga.
+
+## Arquitectura
+
+Un solo contenedor: la API en Hono sirve también la interfaz en React ya compilada. Por dentro,
+arquitectura hexagonal ligera: el dominio no sabe nada de HTTP ni de Postgres.
+
+```
+navegador ──► infrastructure/http   /api/links (crear, listar) · /:code (302, 404, 410) · /docs
+                    │
+              application           createLink · resolveLink · listLinks ── puerto LinkRepository
+                    │                                                           │
+              domain                ShortCode · Link · Result (sin dependencias)│
+                                                                                ▼
+              infrastructure/database   Drizzle ──► PostgreSQL (Neon)
+```
+
+Cuando alguien abre un enlace, la ruta comprueba que el código tenga una forma válida, el caso de
+uso lo busca, mira si caducó y suma el clic, y la respuesta es un `302` con `Cache-Control:
+no-store`. Las dependencias reales (Postgres, reloj, generador aleatorio) se conectan en un único
+punto de arranque, así los tests usan un repositorio en memoria con el mismo contrato.
+
+## Tres decisiones
+
+**Códigos aleatorios, no un contador.** Un contador nunca repite, pero deja recorrer todos los
+enlaces (`/1`, `/2`…), incluidos los que alguien acortó para compartir algo privado. Uso 7
+caracteres base62 generados con `crypto`; si uno ya existe, lo detecta la clave primaria y sorteo
+otro. ([ADR 0002](https://github.com/santiagoarielv98/sv-cortito/blob/main/docs/adr/0002-codigos-aleatorios-base62-y-redireccion-302.md))
+
+**Redirección 302, no 301.** Un 301 es permanente y el navegador lo guarda en caché: la segunda
+visita va directa al destino sin pasar por mi servidor, así que ese clic no se cuenta y un enlace
+caducado seguiría funcionando. Un enlace inexistente devuelve 404 y uno caducado, 410.
+
+**Que la base de datos resuelva la concurrencia.** Leer el contador, sumar en Node y escribir
+pierde clics cuando dos visitas llegan a la vez. El clic se suma con `UPDATE … SET clicks = clicks
+
+- 1`, y un alias repetido se detecta con `INSERT … ON CONFLICT DO NOTHING` en lugar de comprobar
+  antes si existe. ([ADR 0003](https://github.com/santiagoarielv98/sv-cortito/blob/main/docs/adr/0003-contador-atomico-de-clics-e-indices.md))
+
+## Lo que salió mal
+
+**El código llegó a los PR, pero no a `main`.** Partí la v1 en PR pequeños apilados, cada uno
+sobre el anterior. Al integrarlos, cada uno entró en la rama del PR de debajo, no en `main`:
+GitHub solo cambia la base a `main` si la rama de abajo se borra al integrarla. `main` se quedó en
+la tercera fase sin que nada fallara. Lo detecté al ordenar las ramas, lo arreglé con un PR que
+llevó todo a `main` y ahora borro cada rama al integrarla.
+
+**Un 401 que salía como 500.** El manejador global de errores convertía cualquier excepción en un
+500, incluida la que usa el middleware de autenticación de Hono para responder 401. Lo descubrió
+el test que pide la lista sin clave: ahora las excepciones HTTP pasan tal cual.
+
+**Una imagen vieja que parecía nueva.** Tras añadir la interfaz, la web respondía 404. La
+compilación de React fallaba dentro de Docker porque faltaba la configuración base de TypeScript
+en esa etapa, y Docker Compose seguía sirviendo la imagen anterior. Ahora el CI levanta la imagen
+y la recorre con pruebas de extremo a extremo, así que ese fallo ya no pasa desapercibido.
+
+## Cómo sé que funciona
+
+- 73 tests unitarios: reglas del dominio, casos de uso y el contrato HTTP, con los casos límite
+  (alias repetido, enlace caducado, URL inválida, sin clave).
+- 9 tests de integración contra PostgreSQL real: 10 altas simultáneas del mismo alias, de las que
+  solo se guarda una, y 100 clics simultáneos que suman exactamente 100.
+- 8 pruebas de extremo a extremo con Playwright sobre la imagen de Docker, con axe sin infracciones
+  WCAG AA en claro y en oscuro.
+- Cada PR pasa todo lo anterior en CI; Render solo despliega `main` con el CI en verde, y un smoke
+  test diario comprueba la URL pública.
+- Pendiente: rendimiento. La v3 medirá latencia p95 y peticiones por segundo antes y después de
+  añadir caché.
+
+## Qué cambiaría
+
+- Integrar los PR apilados de uno en uno, borrando cada rama al hacerlo, en vez de dejar que se
+  acumulen.
+- Probar la imagen de Docker desde el principio, no solo el código: los dos fallos más difíciles
+  de ver estaban en el empaquetado, no en la lógica.

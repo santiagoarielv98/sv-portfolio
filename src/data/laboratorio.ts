@@ -11,11 +11,6 @@ export interface IdeaDeProyecto {
 
 export const laboratorio: readonly IdeaDeProyecto[] = [
   {
-    nombre: 'Acortador con analíticas',
-    descripcion: 'Enlaces cortos con analíticas de tráfico y rendimiento medido con pruebas de carga.',
-    conceptos: ['caché', 'rate limiting', 'agregación', 'pruebas de carga'],
-  },
-  {
     nombre: 'Simulador de delivery',
     descripcion: 'Pedidos y repartidores simulados que se coordinan por eventos, en un mapa en tiempo real.',
     conceptos: ['eventos', 'máquinas de estado', 'tiempo real'],

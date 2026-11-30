@@ -5,7 +5,15 @@ import AxeBuilder from '@axe-core/playwright';
  * WCAG 2.2 AA con axe en cada página y en los dos temas. Si una página nueva no está en la
  * lista, no se audita: añadirla aquí al crearla.
  */
-const PAGINAS = ['/', '/proyectos/', '/proyectos/portfolio/', '/sistema/', '/sobre-mi/', '/no-existe/'];
+const PAGINAS = [
+  '/',
+  '/proyectos/',
+  '/proyectos/portfolio/',
+  '/proyectos/sv-cortito/',
+  '/sistema/',
+  '/sobre-mi/',
+  '/no-existe/',
+];
 const TEMAS = ['light', 'dark'] as const;
 const REGLAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
