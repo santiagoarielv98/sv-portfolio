@@ -10,6 +10,9 @@ demo: https://sv-cortito.onrender.com
 destacado: false
 ---
 
+import Diagrama from '../../components/Diagrama.astro';
+import ArquitecturaCortito from '../../components/diagramas/ArquitecturaCortito.astro';
+
 ## El problema
 
 Un acortador convierte una URL larga en `sv-cortito.onrender.com/x7kA9b2`, redirige a quien lo
@@ -36,15 +39,9 @@ a esta web.
 Un solo contenedor: la API en Hono sirve también la interfaz en React ya compilada. Por dentro,
 arquitectura hexagonal ligera: el dominio no sabe nada de HTTP ni de Postgres.
 
-```
-navegador ──► infrastructure/http   /api/links (crear, listar) · /:code (302, 404, 410) · /docs
-                    │
-              application           createLink · resolveLink · listLinks ── puerto LinkRepository
-                    │                                                           │
-              domain                ShortCode · Link · Result (sin dependencias)│
-                                                                                ▼
-              infrastructure/database   Drizzle ──► PostgreSQL (Neon)
-```
+<Diagrama pie="Las flechas continuas indican qué capa usa a cuál; la discontinua, que la base de datos implementa el puerto que define la capa de casos de uso.">
+  <ArquitecturaCortito />
+</Diagrama>
 
 Cuando alguien abre un enlace, la ruta comprueba que el código tenga una forma válida, el caso de
 uso lo busca, mira si caducó y suma el clic, y la respuesta es un `302` con `Cache-Control:

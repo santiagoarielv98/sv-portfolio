@@ -1,0 +1,39 @@
+---
+/**
+ * Marco de un diagrama dentro de un caso de estudio (ADR 0007): el SVG va en el slot y el pie
+ * explica qué se ve. Los diagramas son SVG propios con tokens, así siguen el tema y no cargan JS.
+ */
+interface Props {
+  pie: string;
+}
+
+const { pie } = Astro.props;
+---
+
+<figure class="diagrama">
+  <slot />
+  <figcaption>{pie}</figcaption>
+</figure>
+
+<style>
+  .diagrama {
+    margin-block: 2rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .diagrama :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+  figcaption {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>
