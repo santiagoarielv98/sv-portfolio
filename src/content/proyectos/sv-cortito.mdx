@@ -70,12 +70,6 @@ pierde clics cuando dos visitas llegan a la vez. El clic se suma con `UPDATE …
 
 ## Lo que salió mal
 
-**El código llegó a los PR, pero no a `main`.** Partí la v1 en PR pequeños apilados, cada uno
-sobre el anterior. Al integrarlos, cada uno entró en la rama del PR de debajo, no en `main`:
-GitHub solo cambia la base a `main` si la rama de abajo se borra al integrarla. `main` se quedó en
-la tercera fase sin que nada fallara. Lo detecté al ordenar las ramas, lo arreglé con un PR que
-llevó todo a `main` y ahora borro cada rama al integrarla.
-
 **Un 401 que salía como 500.** El manejador global de errores convertía cualquier excepción en un
 500, incluida la que usa el middleware de autenticación de Hono para responder 401. Lo descubrió
 el test que pide la lista sin clave: ahora las excepciones HTTP pasan tal cual.
@@ -100,7 +94,5 @@ y la recorre con pruebas de extremo a extremo, así que ese fallo ya no pasa des
 
 ## Qué cambiaría
 
-- Integrar los PR apilados de uno en uno, borrando cada rama al hacerlo, en vez de dejar que se
-  acumulen.
-- Probar la imagen de Docker desde el principio, no solo el código: los dos fallos más difíciles
-  de ver estaban en el empaquetado, no en la lógica.
+- Probar la imagen de Docker desde el principio, no solo el código: el fallo más difícil de ver
+  estaba en el empaquetado, no en la lógica.
